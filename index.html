@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Meu Cálculo Lucro ajuda vendedores do Mercado Livre a estimar lucro, margem e preço de venda considerando custos, despesas e tarifas.">
+  <meta name="description" content="Descubra o preço mínimo e o lucro de cada produto no Mercado Livre, com a comissão e a tarifa fixa oficiais consultadas na hora. Grátis.">
   <meta name="theme-color" content="#101827">
-  <title>Meu Cálculo Lucro | Rentabilidade por venda</title>
+  <title>Meu Cálculo Lucro | Preço mínimo e lucro no Mercado Livre</title>
   <style>
     :root {
       color-scheme: light;
@@ -25,6 +25,7 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    [id] { scroll-margin-top: 90px; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; line-height: 1.6; }
     a { color: inherit; }
     .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
@@ -89,6 +90,11 @@
     .marketbox p { color: #cbd5e1; margin: 0; max-width: 700px; font-size: 14px; }
     .marketbox .btn { background: #fff; color: var(--ink); white-space: nowrap; }
     .marketbox .btn:hover { background: #eef2f7; }
+    .probox { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px; padding: 30px 32px; background: var(--green-soft); border: 1px solid #ccebd9; border-radius: 22px; }
+    .probox h2 { font-size: 28px; margin-bottom: 9px; }
+    .probox p { color: var(--ink-2); margin: 0 0 6px; max-width: 700px; font-size: 15px; }
+    .probox ul { margin: 8px 0 0; padding-left: 20px; color: var(--ink-2); font-size: 14px; }
+    .probox .actions { display: flex; flex-direction: column; gap: 10px; }
     .transparency { background: #f0f7f4; border-top: 1px solid #d8ece1; border-bottom: 1px solid #d8ece1; }
     .transparency-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
     .transparency h2 { font-size: 32px; }
@@ -115,7 +121,7 @@
       .trustrow { grid-template-columns: 1fr; gap: 13px; }
       .cards, .steps { grid-template-columns: 1fr; }
       .transparency-grid { grid-template-columns: 1fr; }
-      .marketbox { grid-template-columns: 1fr; }
+      .marketbox, .probox { grid-template-columns: 1fr; }
       .marketbox .btn { justify-self: start; }
       .faq { grid-template-columns: 1fr; }
     }
@@ -134,7 +140,7 @@
       .metric { padding: 12px; }
       .metric strong { font-size: 21px; }
       .metric.main strong { font-size: 29px; }
-      .marketbox { padding: 23px; }
+      .marketbox, .probox { padding: 23px; }
     }
   </style>
 </head>
@@ -158,39 +164,38 @@
     <section class="hero" id="inicio">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow"><span aria-hidden="true">●</span> Ferramenta de apoio a vendedores</div>
-          <h1>Entenda quanto sobra <span class="highlight">em cada venda.</span></h1>
-          <p class="hero-copy">Analise preço, custos, tarifas e frete para ter uma visão mais clara do lucro e da margem antes de tomar decisões de venda.</p>
+          <div class="eyebrow"><span aria-hidden="true">●</span> Para vendedores do Mercado Livre</div>
+          <h1>Descubra o preço mínimo <span class="highlight">de cada produto.</span></h1>
+          <p class="hero-copy">A calculadora consulta no Mercado Livre a comissão e a tarifa fixa oficiais da sua categoria e mostra seu lucro, sua margem e o menor preço para não ter prejuízo.</p>
           <div class="hero-actions">
             <a class="btn" href="https://script.google.com/macros/s/AKfycbwBayeB4qLuxcYnueSxXZAxPHGEBUJaFFpqgzjs0SEUJxZTM9pC7LfemTu-p15ztlQq/exec?acao=app" target="_blank" rel="noopener">Abrir a calculadora <span aria-hidden="true">↗</span></a>
             <a class="btn secondary" href="#como-funciona">Ver como funciona</a>
           </div>
           <div class="microproof">
-            <span><b class="check">✓</b> Lucro e margem por venda</span>
-            <span><b class="check">✓</b> Metas e cenários</span>
-            <span><b class="check">✓</b> Catálogo de produtos</span>
+            <span><b class="check">✓</b> Tarifa oficial consultada na hora</span>
+            <span><b class="check">✓</b> Preço mínimo e preço-meta</span>
+            <span><b class="check">✓</b> Grátis para começar</span>
           </div>
         </div>
         <div class="preview" aria-label="Exemplo ilustrativo de um resultado da calculadora">
-          <div class="preview-top"><span class="preview-label">Resumo ilustrativo</span><span class="status">EXEMPLO</span></div>
-          <p class="preview-product">Exemplo demonstrativo — não representa uma consulta real de tarifas.</p>
+          <div class="preview-top"><span class="preview-label">Resultado de um produto</span><span class="status">EXEMPLO</span></div>
           <div class="metric-grid">
             <div class="metric"><small>Preço de venda</small><strong>R$ 100,00</strong></div>
             <div class="metric"><small>Custos considerados</small><strong>R$ 76,50</strong></div>
             <div class="metric main"><small>Lucro estimado por venda</small><strong>R$ 23,50</strong></div>
             <div class="metric"><small>Margem estimada</small><strong>23,50%</strong></div>
-            <div class="metric"><small>Preço de equilíbrio</small><strong>R$ 79,00</strong></div>
+            <div class="metric"><small>Preço mínimo</small><strong>R$ 79,00</strong></div>
           </div>
-          <div class="preview-foot">Valores ilustrativos. O resultado real depende da categoria, tarifas consultadas e dos custos informados.</div>
+          <div class="preview-foot">Valores ilustrativos.</div>
         </div>
       </div>
     </section>
 
     <div class="trustbar">
       <div class="wrap trustrow">
-        <div class="trustitem"><span class="trusticon" aria-hidden="true">⌁</span><span>Análise de custos e tarifas em um só lugar</span></div>
-        <div class="trustitem"><span class="trusticon" aria-hidden="true">↗</span><span>Simulação de preço, custo e volume</span></div>
-        <div class="trustitem"><span class="trusticon" aria-hidden="true">◎</span><span>Metas e acompanhamento do catálogo</span></div>
+        <div class="trustitem"><span class="trusticon" aria-hidden="true">⌁</span><span>Comissão e tarifa fixa oficiais do Mercado Livre</span></div>
+        <div class="trustitem"><span class="trusticon" aria-hidden="true">↗</span><span>Preço mínimo que considera as faixas da tarifa fixa</span></div>
+        <div class="trustitem"><span class="trusticon" aria-hidden="true">◎</span><span>Simulação de preço, custo e volume</span></div>
       </div>
     </div>
 
@@ -198,13 +203,13 @@
       <div class="wrap">
         <div class="section-head">
           <div class="kicker">Recursos</div>
-          <h2>Mais clareza para decidir o preço de venda</h2>
-          <p>Organize as informações importantes para entender a rentabilidade estimada de cada produto.</p>
+          <h2>Tudo o que você precisa para definir o preço</h2>
+          <p>Saiba quanto sobra em cada venda antes de publicar ou mudar o preço de um anúncio.</p>
         </div>
         <div class="cards">
           <article class="card"><div class="cardicon" aria-hidden="true">∑</div><h3>Lucro e margem</h3><p>Considere preço de venda, custo do produto, frete, impostos e outras despesas para visualizar lucro e margem estimados.</p></article>
-          <article class="card"><div class="cardicon" aria-hidden="true">↗</div><h3>Preço de equilíbrio e meta</h3><p>Veja referências de preço para evitar prejuízo e para buscar a meta de lucro configurada, conforme os dados disponíveis.</p></article>
-          <article class="card"><div class="cardicon" aria-hidden="true">⌁</div><h3>Consulta de tarifas</h3><p>Na integração com o Mercado Livre, a comissão e a tarifa fixa podem ser consultadas quando a consulta oficial é concluída com sucesso.</p></article>
+          <article class="card"><div class="cardicon" aria-hidden="true">↗</div><h3>Preço mínimo e preço-meta</h3><p>Veja o menor preço para não ter prejuízo e o preço para alcançar a sua meta de lucro, já com a tarifa certa para cada faixa de preço.</p></article>
+          <article class="card"><div class="cardicon" aria-hidden="true">⌁</div><h3>Tarifa oficial do Mercado Livre</h3><p>A comissão e a tarifa fixa são consultadas diretamente no Mercado Livre, de acordo com a categoria, o tipo de anúncio (Clássico ou Premium) e o preço.</p></article>
           <article class="card"><div class="cardicon" aria-hidden="true">◇</div><h3>Simulador de cenários</h3><p>Teste mudanças de preço, custo, comissão e volume sem alterar o cálculo principal do produto.</p></article>
           <article class="card"><div class="cardicon" aria-hidden="true">▤</div><h3>Catálogo organizado</h3><p>Salve os produtos analisados, consulte resultados e exporte o catálogo para manter seus dados organizados.</p></article>
           <article class="card"><div class="cardicon" aria-hidden="true">◎</div><h3>Metas de vendas</h3><p>Projete o volume de vendas necessário para buscar uma meta mensal com base no lucro estimado por produto.</p></article>
@@ -217,12 +222,12 @@
         <div class="section-head">
           <div class="kicker">Como funciona</div>
           <h2>Três passos para analisar um produto</h2>
-          <p>Use a calculadora como apoio à decisão e confira os dados antes de definir seu preço.</p>
+          <p>Do cadastro do produto ao preço mínimo.</p>
         </div>
         <div class="steps">
-          <article class="step"><div class="step-number">1</div><h3>Informe o produto</h3><p>Escolha a categoria adequada no Mercado Livre e informe o preço, o custo de aquisição e as despesas que se aplicam à sua operação.</p></article>
-          <article class="step"><div class="step-number">2</div><h3>Consulte e confira</h3><p>Aguarde a consulta das tarifas quando disponível. Confira se a categoria corresponde ao produto e se as taxas foram confirmadas oficialmente.</p></article>
-          <article class="step"><div class="step-number">3</div><h3>Analise o resultado</h3><p>Use lucro, margem, preço de equilíbrio e cenários para apoiar sua decisão. O resultado não substitui a conferência das condições reais da venda.</p></article>
+          <article class="step"><div class="step-number">1</div><h3>Informe o produto</h3><p>Digite o nome do produto, o preço e quanto ele custa para você. A calculadora sugere a categoria do Mercado Livre.</p></article>
+          <article class="step"><div class="step-number">2</div><h3>Tarifas consultadas</h3><p>A comissão e a tarifa fixa oficiais são consultadas no Mercado Livre. Se a consulta não for possível, o resultado aparece marcado como estimativa.</p></article>
+          <article class="step"><div class="step-number">3</div><h3>Decida o preço</h3><p>Veja lucro, margem, preço mínimo e preço-meta, e teste cenários antes de mudar o preço do anúncio.</p></article>
         </div>
       </div>
     </section>
@@ -230,31 +235,51 @@
     <section>
       <div class="wrap">
         <div class="marketbox">
-          <div><h2>Comece pela sua operação no Mercado Livre</h2><p>A integração ativa nesta versão é com o Mercado Livre. Integrações com outros marketplaces ainda não estão disponíveis; sua viabilidade será avaliada futuramente.</p></div>
+          <div><h2>Comece pela sua operação no Mercado Livre</h2><p>Hoje a integração é com o Mercado Livre. Shopee e Amazon ainda não estão disponíveis.</p></div>
           <a class="btn" href="https://script.google.com/macros/s/AKfycbwBayeB4qLuxcYnueSxXZAxPHGEBUJaFFpqgzjs0SEUJxZTM9pC7LfemTu-p15ztlQq/exec?acao=app" target="_blank" rel="noopener">Abrir calculadora <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="probox" id="pro">
+          <div>
+            <div class="kicker">Em preparação</div>
+            <h2>Todos os seus anúncios de uma vez</h2>
+            <p>Estamos preparando o plano Pro para quem tem muitos anúncios:</p>
+            <ul>
+              <li>importar todos os seus anúncios do Mercado Livre;</li>
+              <li>frete oficial calculado automaticamente;</li>
+              <li>ver quais anúncios estão dando prejuízo.</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <a class="btn" href="mailto:okada.bruno@gmail.com?subject=Quero%20ser%20avisado%20do%20plano%20Pro">Quero ser avisado</a>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="transparency" id="transparencia">
       <div class="wrap transparency-grid">
-        <div><div class="kicker">Transparência</div><h2>Uma estimativa é tão boa quanto os dados usados.</h2><p>A calculadora ajuda a organizar números e avaliar cenários. Ela não garante rentabilidade nem substitui a conferência dos valores cobrados pelo marketplace e dos impostos aplicáveis à sua atividade.</p></div>
+        <div><div class="kicker">Transparência</div><h2>Você sabe de onde vem cada número.</h2><p>O resultado mostra o que foi consultado no Mercado Livre e o que foi informado por você.</p></div>
         <div class="notice-list">
-          <div class="notice"><span class="check" aria-hidden="true">✓</span><div><strong>Tarifas oficiais</strong> A comissão e a tarifa fixa do Mercado Livre só são tratadas como oficiais após uma consulta bem-sucedida.</div></div>
-          <div class="notice"><span class="check" aria-hidden="true">✓</span><div><strong>Custos informados por você</strong> Impostos, frete e outras despesas precisam refletir a sua operação real.</div></div>
-          <div class="notice"><span class="check" aria-hidden="true">✓</span><div><strong>Categoria correta importa</strong> Confira se a categoria selecionada corresponde ao produto anunciado.</div></div>
+          <div class="notice"><span class="check" aria-hidden="true">✓</span><div><strong>Tarifa oficial ou estimativa</strong> Cada resultado indica se a comissão e a tarifa fixa vieram da consulta oficial.</div></div>
+          <div class="notice"><span class="check" aria-hidden="true">✓</span><div><strong>Seus custos</strong> Custo do produto, impostos, frete e embalagem são os que você informa.</div></div>
+          <div class="notice"><span class="check" aria-hidden="true">✓</span><div><strong>Sem senha do Mercado Livre</strong> A conexão usa a autorização oficial do Mercado Livre. A calculadora não vê a sua senha.</div></div>
         </div>
       </div>
     </section>
 
     <section id="duvidas">
       <div class="wrap">
-        <div class="section-head"><div class="kicker">Dúvidas frequentes</div><h2>Antes de usar</h2></div>
+        <div class="section-head"><div class="kicker">Dúvidas frequentes</div><h2>Perguntas comuns</h2></div>
         <div class="faq">
-          <details><summary>A calculadora garante que terei esse lucro?</summary><p>Não. Os valores são estimativas calculadas a partir dos dados informados e das tarifas disponíveis. Tarifas, impostos, frete, devoluções e outras despesas podem alterar o resultado real.</p></details>
-          <details><summary>As tarifas são sempre oficiais?</summary><p>Não. A comissão e a tarifa fixa só são indicadas como oficiais após uma consulta bem-sucedida. Se não houver consulta válida, confira o aviso de estimativa exibido na aplicação.</p></details>
-          <details><summary>Preciso informar meus impostos e meu frete?</summary><p>Sim. Esses valores dependem da sua operação. Informe os valores adequados ou zero quando uma despesa realmente não existir.</p></details>
-          <details><summary>A calculadora já funciona com Amazon e Shopee?</summary><p>Não nesta versão. A integração ativa é com o Mercado Livre. Outros marketplaces poderão ser avaliados futuramente.</p></details>
+          <details><summary>É grátis?</summary><p>Sim. A calculadora é gratuita. Um plano Pro, com importação de anúncios e frete automático, está em preparação.</p></details>
+          <details><summary>As tarifas são sempre oficiais?</summary><p>Quando a consulta ao Mercado Livre dá certo, sim, e o resultado indica isso. Se não for possível consultar, o resultado aparece marcado como estimativa.</p></details>
+          <details><summary>Preciso informar meus impostos e meu frete?</summary><p>Sim. Eles dependem da sua operação. Se uma despesa não existir, informe zero.</p></details>
+          <details><summary>A calculadora já funciona com Amazon e Shopee?</summary><p>Ainda não. Por enquanto a integração é só com o Mercado Livre.</p></details>
         </div>
       </div>
     </section>
@@ -262,8 +287,8 @@
     <section class="closing">
       <div class="wrap">
         <div class="kicker">Meu Cálculo Lucro</div>
-        <h2>Analise os números antes de decidir.</h2>
-        <p>Abra a calculadora, confira seus custos e use as estimativas como apoio para avaliar a rentabilidade dos produtos.</p>
+        <h2>Descubra seu preço mínimo agora.</h2>
+        <p>Crie sua conta grátis, informe o produto e veja quanto sobra em cada venda.</p>
         <a class="btn" href="https://script.google.com/macros/s/AKfycbwBayeB4qLuxcYnueSxXZAxPHGEBUJaFFpqgzjs0SEUJxZTM9pC7LfemTu-p15ztlQq/exec?acao=app" target="_blank" rel="noopener">Acessar a calculadora <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -271,7 +296,7 @@
   <footer>
     <div class="wrap">
       <div class="footerrow"><div><strong>Meu Cálculo Lucro</strong><br>Ferramenta de apoio à análise de rentabilidade.</div><div class="footlinks"><a href="#recursos">Recursos</a><a href="#transparencia">Transparência</a><a href="mailto:okada.bruno@gmail.com">Contato</a></div></div>
-      <p class="disclaimer">Meu Cálculo Lucro é uma ferramenta independente e não é afiliada, patrocinada ou endossada pelo Mercado Livre. Os resultados são estimativas e devem ser conferidos pelo vendedor antes de decisões comerciais. A política de privacidade e os termos completos da aplicação devem ser revisados antes da abertura pública ampla.</p>
+      <p class="disclaimer">Meu Cálculo Lucro é uma ferramenta independente e não é afiliada, patrocinada ou endossada pelo Mercado Livre. Os resultados são estimativas e não garantem lucro; confira os valores antes de decisões comerciais.</p>
       <p class="disclaimer">© 2026 Meu Cálculo Lucro.</p>
     </div>
   </footer>
