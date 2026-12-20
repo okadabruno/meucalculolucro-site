@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Passo a passo para calcular o lucro e a margem de um produto no Mercado Livre: comissão, tarifa fixa, frete, imposto do Simples Nacional (alíquota efetiva) e preço mínimo, com exemplo em números.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://meucalculolucro.com.br/como-calcular-lucro-mercado-livre.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Como calcular o lucro no Mercado Livre">
+  <meta property="og:description" content="Comissão, tarifa fixa, frete, imposto do Simples e preço mínimo, com exemplo em números.">
+  <meta property="og:url" content="https://meucalculolucro.com.br/como-calcular-lucro-mercado-livre.html">
+  <title>Como calcular o lucro no Mercado Livre (com imposto do Simples) | Meu Cálculo Lucro</title>
+  <style>
+    :root { --ink: #101827; --muted: #526174; --line: #e2e8f0; --green: #13845b; --green-dark: #08734d; --green-soft: #eaf8f1; --bg: #f6f8fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; line-height: 1.65; }
+    a { color: var(--green-dark); }
+    header { background: #fff; border-bottom: 1px solid var(--line); }
+    .wrap { width: min(820px, calc(100% - 40px)); margin: 0 auto; }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; letter-spacing: -.5px; font-size: 18px; color: var(--ink); }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: #fff; background: linear-gradient(145deg, #16a36c, #08734d); }
+    .brand span span { color: var(--green); }
+    .back { font-size: 14px; font-weight: 700; text-decoration: none; }
+    main { padding: 44px 0 64px; }
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; letter-spacing: -1.2px; margin: 0 0 8px; }
+    .updated { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+    .summary { background: var(--green-soft); border: 1px solid #ccebd9; border-radius: 16px; padding: 18px 22px; margin-bottom: 34px; }
+    .summary ul { margin: 8px 0 0; padding-left: 20px; }
+    h2 { font-size: 21px; letter-spacing: -.3px; margin: 34px 0 10px; }
+    p, li { font-size: 15.5px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14.5px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { background: #f1f5f9; font-size: 13px; }
+    tr:last-child td { border-bottom: 0; }
+    footer { padding: 26px 0; background: #101827; color: #cbd5e1; font-size: 13px; }
+    footer a { color: #e2e8f0; }
+    @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border-bottom: 0; padding: 6px 12px; } tr { border-bottom: 1px solid var(--line); padding: 6px 0; } td:first-child { font-weight: 800; padding-top: 10px; } }
+    .formula { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; padding: 14px 18px; font-size: 15.5px; margin: 14px 0; }
+    .num { text-align: right; white-space: nowrap; }
+    tr.total td { font-weight: 800; background: #f8fafc; }
+    .note { color: var(--muted); font-size: 14px; }
+    .cta { background: #101827; color: #fff; border-radius: 18px; padding: 26px; margin: 40px 0 10px; text-align: center; }
+    .cta h2 { margin-top: 0; color: #fff; }
+    .cta p { color: #cbd5e1; }
+    .btn { display: inline-block; background: var(--green); color: #fff; text-decoration: none; font-weight: 800; border-radius: 12px; padding: 13px 22px; }
+    .btn:hover { background: var(--green-dark); }
+    details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0; }
+    summary { font-weight: 800; cursor: pointer; }
+    nav.toc { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; font-size: 14.5px; }
+    nav.toc ol { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Como calcular o lucro no Mercado Livre (com comissão, frete e imposto do Simples)", "dateModified": "2026-12-20", "inLanguage": "pt-BR", "mainEntityOfPage": "https://meucalculolucro.com.br/como-calcular-lucro-mercado-livre.html", "publisher": {"@type": "Organization", "name": "Meu Cálculo Lucro", "url": "https://meucalculolucro.com.br/"}}
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Qual é a fórmula do lucro no Mercado Livre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lucro = preço de venda − custo do produto − comissão do Mercado Livre − tarifa fixa (nos produtos abaixo de R$ 79) − frete que você paga − imposto − embalagem, anúncios e outros custos. A margem é o lucro dividido pelo preço de venda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quanto o Mercado Livre cobra de comissão?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Depende da categoria do produto e do tipo de anúncio (Clássico ou Premium). Em geral fica entre 10% e 19% do preço. Produtos abaixo de R$ 79 também pagam uma tarifa fixa por unidade vendida, que varia por faixa de preço. Os valores mudam de tempos em tempos: confira sempre a tarifa oficial da sua categoria."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Qual imposto usar no cálculo se estou no Simples Nacional?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use a alíquota efetiva, não a alíquota da faixa. No comércio (Anexo I), a alíquota efetiva é (faturamento dos últimos 12 meses × alíquota da faixa − parcela a deduzir) ÷ faturamento dos últimos 12 meses. Com R$ 250.000 nos últimos 12 meses, por exemplo, ela é 4,92%, e não 7,3%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Como calcular o preço mínimo para não ter prejuízo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some os custos em reais (produto, frete, embalagem, tarifa fixa e outros) e divida por 1 menos a soma dos percentuais (comissão + imposto). Com custos de R$ 72, comissão de 14% e imposto de 4,92%, o preço mínimo é 72 ÷ (1 − 0,14 − 0,0492) = R$ 88,80."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O MEI precisa colocar imposto no cálculo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O MEI paga um valor fixo por mês (DAS), e não um percentual sobre cada venda. Uma forma simples é deixar o imposto em 0% e dividir o DAS do mês pelo número de vendas previstas, somando o resultado como custo por venda."
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M$</span><span>Meu Cálculo <span>Lucro</span></span></a>
+      <a class="back" href="index.html">← Voltar ao site</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Como calcular o lucro no Mercado Livre</h1>
+    <p class="updated">Comissão, tarifa fixa, frete e imposto do Simples Nacional, com exemplo em números. Atualizado em 20/12/2026.</p>
+
+    <div class="summary">
+      <strong>Resumo</strong>
+      <ul>
+        <li><strong>Lucro</strong> = preço − custo do produto − comissão − tarifa fixa − frete − imposto − embalagem e outros custos.</li>
+        <li><strong>Margem</strong> = lucro ÷ preço de venda. <strong>ROI</strong> = lucro ÷ custo do produto.</li>
+        <li>No Simples Nacional, use a <strong>alíquota efetiva</strong>, que costuma ser bem menor que a alíquota da faixa.</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="Nesta página"><strong>Nesta página</strong>
+      <ol>
+        <li><a href="#custos">O que entra no cálculo</a></li>
+        <li><a href="#exemplo">Exemplo em números</a></li>
+        <li><a href="#preco-minimo">Preço mínimo e preço para a margem que você quer</a></li>
+        <li><a href="#simples">O imposto do Simples Nacional</a></li>
+        <li><a href="#erros">Erros mais comuns</a></li>
+        <li><a href="#perguntas">Perguntas frequentes</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="custos">1. O que entra no cálculo</h2>
+    <ul>
+      <li><strong>Preço de venda:</strong> o valor do anúncio.</li>
+      <li><strong>Custo do produto:</strong> quanto você pagou por unidade, com o frete da compra, se houver.</li>
+      <li><strong>Comissão do Mercado Livre:</strong> um percentual do preço que muda conforme a <strong>categoria</strong> e o <strong>tipo de anúncio</strong> (Clássico ou Premium). Em geral, fica entre 10% e 19%.</li>
+      <li><strong>Tarifa fixa:</strong> produtos abaixo de R$ 79 pagam também um valor fixo por unidade vendida, que varia por faixa de preço. Nos produtos baratos, ela pesa muito na margem.</li>
+      <li><strong>Frete:</strong> a parte do frete que fica com você. Em muitos anúncios a partir de R$ 79, o comprador recebe frete grátis e o vendedor paga parte do envio; o valor depende do peso, das medidas e da sua reputação.</li>
+      <li><strong>Imposto:</strong> depende do seu regime. No Simples Nacional, é um percentual sobre a venda (veja a <a href="#simples">parte 4</a>).</li>
+      <li><strong>Outros custos:</strong> embalagem, anúncios patrocinados (Mercado Ads), etiquetas, devoluções.</li>
+    </ul>
+    <p class="note">As tarifas do Mercado Livre mudam de tempos em tempos. Os percentuais desta página são exemplos; para o seu produto, use sempre a tarifa oficial da categoria.</p>
+
+    <h2 id="exemplo">2. Exemplo em números</h2>
+    <p>Um produto vendido por <strong>R$ 120,00</strong> no anúncio Clássico, com estes valores de exemplo:</p>
+    <table>
+      <thead><tr><th>Item</th><th>Como calcular</th><th class="num">Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Preço de venda</td><td>—</td><td class="num">R$ 120,00</td></tr>
+        <tr><td>Custo do produto</td><td>quanto você pagou</td><td class="num">− R$ 50,00</td></tr>
+        <tr><td>Comissão (exemplo: 14%)</td><td>120 × 14%</td><td class="num">− R$ 16,80</td></tr>
+        <tr><td>Tarifa fixa</td><td>não se aplica: o preço é maior que R$ 79</td><td class="num">R$ 0,00</td></tr>
+        <tr><td>Frete pago por você (exemplo)</td><td>depende do peso e das medidas</td><td class="num">− R$ 20,00</td></tr>
+        <tr><td>Imposto do Simples (4,92%)</td><td>120 × 4,92%</td><td class="num">− R$ 5,90</td></tr>
+        <tr><td>Embalagem</td><td>—</td><td class="num">− R$ 2,00</td></tr>
+        <tr class="total"><td>Lucro por venda</td><td>120 − 94,70</td><td class="num">R$ 25,30</td></tr>
+        <tr><td>Margem</td><td>25,30 ÷ 120</td><td class="num">21,1%</td></tr>
+        <tr><td>ROI sobre o produto</td><td>25,30 ÷ 50</td><td class="num">50,6%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Valores ilustrativos. A alíquota de 4,92% é a efetiva de uma empresa do Simples (comércio) que faturou R$ 250.000 nos últimos 12 meses.</p>
+
+    <h2 id="preco-minimo">3. Preço mínimo e preço para a margem que você quer</h2>
+    <p>Como a comissão e o imposto são percentuais do preço, não basta somar os custos. A conta certa é:</p>
+    <div class="formula"><strong>Preço mínimo</strong> = custos em reais ÷ (1 − comissão − imposto)</div>
+    <p>No exemplo, os custos em reais são produto + frete + embalagem = R$ 72,00. O preço mínimo, sem lucro nem prejuízo, é 72 ÷ (1 − 0,14 − 0,0492) = <strong>R$ 88,80</strong>.</p>
+    <div class="formula"><strong>Preço para uma margem</strong> = custos em reais ÷ (1 − comissão − imposto − margem desejada)</div>
+    <p>Para ter 20% de margem: 72 ÷ (1 − 0,14 − 0,0492 − 0,20) = <strong>R$ 117,88</strong>.</p>
+    <p class="note">Atenção: se o preço cair abaixo de R$ 79, entra a tarifa fixa, que é um custo em reais. Some a tarifa aos custos e refaça a conta.</p>
+
+    <h2 id="simples">4. O imposto do Simples Nacional</h2>
+    <p>No Simples, o imposto não é a alíquota da tabela: é a <strong>alíquota efetiva</strong>, calculada com o faturamento bruto dos últimos 12 meses (RBT12). Para o comércio (Anexo I da Lei Complementar 123/2006):</p>
+    <div class="formula"><strong>Alíquota efetiva</strong> = (RBT12 × alíquota da faixa − parcela a deduzir) ÷ RBT12</div>
+    <table>
+      <thead><tr><th>Faixa</th><th>Faturamento em 12 meses até</th><th class="num">Alíquota</th><th class="num">Parcela a deduzir</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>R$ 180.000,00</td><td class="num">4,00%</td><td class="num">—</td></tr>
+        <tr><td>2</td><td>R$ 360.000,00</td><td class="num">7,30%</td><td class="num">R$ 5.940,00</td></tr>
+        <tr><td>3</td><td>R$ 720.000,00</td><td class="num">9,50%</td><td class="num">R$ 13.860,00</td></tr>
+        <tr><td>4</td><td>R$ 1.800.000,00</td><td class="num">10,70%</td><td class="num">R$ 22.500,00</td></tr>
+        <tr><td>5</td><td>R$ 3.600.000,00</td><td class="num">14,30%</td><td class="num">R$ 87.300,00</td></tr>
+        <tr><td>6</td><td>R$ 4.800.000,00</td><td class="num">19,00%</td><td class="num">R$ 378.000,00</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Exemplo:</strong> quem faturou R$ 250.000 está na faixa 2. A alíquota efetiva é (250.000 × 7,3% − 5.940) ÷ 250.000 = <strong>4,92%</strong>, e não 7,3%. Usar a alíquota da faixa faria o produto parecer menos lucrativo do que é.</p>
+    <ul>
+      <li><strong>ICMS por substituição tributária ou PIS/Cofins monofásico:</strong> se parte dos seus produtos se enquadra, o imposto real é menor que o da tabela. Confirme com seu contador.</li>
+      <li><strong>Acima de R$ 3,6 milhões:</strong> o ICMS passa a ser pago fora do Simples, pelas regras do seu estado.</li>
+      <li><strong>MEI:</strong> paga um valor fixo por mês (DAS). Divida o DAS pelas vendas previstas no mês e some como custo por venda.</li>
+      <li><strong>Reforma Tributária:</strong> a tabela acima vale para 2026. As mudanças para quem está no Simples começam em 2027.</li>
+    </ul>
+
+    <h2 id="erros">5. Erros mais comuns</h2>
+    <ul>
+      <li><strong>Esquecer o imposto</strong> ou usar a alíquota da faixa em vez da efetiva.</li>
+      <li><strong>Ignorar a tarifa fixa</strong> nos produtos abaixo de R$ 79.</li>
+      <li><strong>Calcular o preço mínimo somando percentuais aos custos</strong>, em vez de dividir por (1 − percentuais).</li>
+      <li><strong>Não contar o frete</strong> que você paga nos anúncios com frete grátis.</li>
+      <li><strong>Comparar Clássico e Premium só pela comissão</strong>, sem ver se a diferença de preço compensa.</li>
+      <li><strong>Esquecer embalagem, anúncios e devoluções</strong>, que somam alguns reais por venda.</li>
+    </ul>
+
+    <div class="cta">
+      <h2>Calcule sem fazer conta</h2>
+      <p>A calculadora Meu Cálculo Lucro consulta a comissão e a tarifa fixa oficiais do Mercado Livre na hora, estima o frete e calcula a alíquota efetiva do Simples a partir do seu faturamento. Também mostra o preço mínimo e a margem de cada anúncio seu.</p>
+      <a class="btn" href="https://script.google.com/macros/s/AKfycbwBayeB4qLuxcYnueSxXZAxPHGEBUJaFFpqgzjs0SEUJxZTM9pC7LfemTu-p15ztlQq/exec?acao=app" target="_blank" rel="noopener">Abrir a calculadora grátis ↗</a>
+    </div>
+
+    <h2 id="perguntas">6. Perguntas frequentes</h2>
+    <details><summary>Qual é a fórmula do lucro no Mercado Livre?</summary><p>Lucro = preço de venda − custo do produto − comissão do Mercado Livre − tarifa fixa (nos produtos abaixo de R$ 79) − frete que você paga − imposto − embalagem, anúncios e outros custos. A margem é o lucro dividido pelo preço de venda.</p></details>
+    <details><summary>Quanto o Mercado Livre cobra de comissão?</summary><p>Depende da categoria do produto e do tipo de anúncio (Clássico ou Premium). Em geral fica entre 10% e 19% do preço. Produtos abaixo de R$ 79 também pagam uma tarifa fixa por unidade vendida, que varia por faixa de preço. Os valores mudam de tempos em tempos: confira sempre a tarifa oficial da sua categoria.</p></details>
+    <details><summary>Qual imposto usar no cálculo se estou no Simples Nacional?</summary><p>Use a alíquota efetiva, não a alíquota da faixa. No comércio (Anexo I), a alíquota efetiva é (faturamento dos últimos 12 meses × alíquota da faixa − parcela a deduzir) ÷ faturamento dos últimos 12 meses. Com R$ 250.000 nos últimos 12 meses, por exemplo, ela é 4,92%, e não 7,3%.</p></details>
+    <details><summary>Como calcular o preço mínimo para não ter prejuízo?</summary><p>Some os custos em reais (produto, frete, embalagem, tarifa fixa e outros) e divida por 1 menos a soma dos percentuais (comissão + imposto). Com custos de R$ 72, comissão de 14% e imposto de 4,92%, o preço mínimo é 72 ÷ (1 − 0,14 − 0,0492) = R$ 88,80.</p></details>
+    <details><summary>O MEI precisa colocar imposto no cálculo?</summary><p>O MEI paga um valor fixo por mês (DAS), e não um percentual sobre cada venda. Uma forma simples é deixar o imposto em 0% e dividir o DAS do mês pelo número de vendas previstas, somando o resultado como custo por venda.</p></details>
+    <p class="note">Este conteúdo é informativo e não substitui a orientação de um contador sobre o seu caso.</p>
+  </main>
+  <footer>
+    <div class="wrap">Meu Cálculo Lucro é uma ferramenta independente e não é afiliada, patrocinada ou endossada pelo Mercado Livre, pela Shopee ou pela Amazon. · <a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="index.html#contato">Contato</a> · <a href="index.html">Voltar ao site</a></div>
+  </footer>
+</body>
+</html>

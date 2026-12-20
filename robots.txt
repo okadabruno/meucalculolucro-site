@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meucalculolucro.com.br/sitemap.xml
