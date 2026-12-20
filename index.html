@@ -117,6 +117,19 @@
     details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
     summary { font-weight: 800; cursor: pointer; }
     details p { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+    .contact { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px; box-shadow: var(--shadow); }
+    .contact .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .contact label { display: block; font-size: 14px; font-weight: 750; margin: 0 0 6px; }
+    .contact .field { margin-bottom: 14px; }
+    .contact input, .contact select, .contact textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: var(--ink); border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 12px; background: #fff; }
+    .contact textarea { min-height: 130px; resize: vertical; }
+    .contact input:focus, .contact select:focus, .contact textarea:focus { outline: 2px solid #9fd8bd; border-color: var(--green); }
+    .contact .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .contact .note { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+    .contact .cstatus { background: none; padding: 0; border: 0; font-size: 14px; margin: 12px 0 0; min-height: 1em; }
+    .contact .cstatus.ok { color: var(--green-dark); font-weight: 750; }
+    .contact .cstatus.err { color: #b42318; font-weight: 700; }
+    .contact .btn[disabled] { opacity: .6; cursor: default; transform: none; }
     .closing { text-align: center; padding: 76px 0; background: linear-gradient(180deg, #fff, #edf8f2); }
     .closing p { max-width: 620px; color: var(--muted); font-size: 17px; margin: 0 auto 24px; }
     footer { padding: 28px 0; background: #101827; color: #cbd5e1; font-size: 13px; }
@@ -135,6 +148,7 @@
       .marketbox, .probox, .plans { grid-template-columns: 1fr; }
       .marketbox .btn { justify-self: start; }
       .faq { grid-template-columns: 1fr; }
+      .contact .row { grid-template-columns: 1fr; gap: 0; }
     }
     @media (max-width: 520px) {
       .wrap { width: min(var(--max), calc(100% - 28px)); }
@@ -168,6 +182,7 @@
         <a href="#precos">Preços</a>
         <a href="#transparencia">Transparência</a>
         <a href="#duvidas">Dúvidas</a>
+        <a href="#contato">Contato</a>
       </nav>
       <a class="btn nav-cta" href="https://script.google.com/macros/s/AKfycbwBayeB4qLuxcYnueSxXZAxPHGEBUJaFFpqgzjs0SEUJxZTM9pC7LfemTu-p15ztlQq/exec?acao=app" target="_blank" rel="noopener">Entrar <span aria-hidden="true">↗</span></a>
     </div>
@@ -337,6 +352,25 @@
       </div>
     </section>
 
+    <section id="contato">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Fale conosco</div><h2>Dúvida, sugestão ou problema?</h2><p>Escreva aqui. A resposta chega no seu e-mail.</p></div>
+        <form class="contact" id="contatoForm" data-api="https://api.meucalculolucro.com.br" novalidate>
+          <div class="row">
+            <div class="field"><label for="cNome">Seu nome</label><input id="cNome" name="nome" type="text" maxlength="80" autocomplete="name" required></div>
+            <div class="field"><label for="cEmail">Seu e-mail</label><input id="cEmail" name="email" type="email" maxlength="254" autocomplete="email" required></div>
+          </div>
+          <div class="field"><label for="cAssunto">Assunto</label>
+            <select id="cAssunto" name="assunto"><option>Dúvida</option><option>Sugestão</option><option>Problema</option><option>Assinatura</option><option>Outro</option></select></div>
+          <div class="field"><label for="cMensagem">Mensagem</label><textarea id="cMensagem" name="mensagem" maxlength="3000" required></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="cSite">Não preencha este campo</label><input id="cSite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <button class="btn" type="submit" id="cEnviar">Enviar mensagem</button>
+          <p class="cstatus" id="cStatus" role="status" aria-live="polite"></p>
+          <p class="note">Usamos seu nome e e-mail só para responder a esta mensagem. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+        </form>
+      </div>
+    </section>
+
     <section class="closing">
       <div class="wrap">
         <div class="kicker">Meu Cálculo Lucro</div>
@@ -348,10 +382,40 @@
   </main>
   <footer>
     <div class="wrap">
-      <div class="footerrow"><div><strong>Meu Cálculo Lucro</strong><br>Ferramenta de apoio à análise de rentabilidade.</div><div class="footlinks"><a href="#recursos">Recursos</a><a href="#transparencia">Transparência</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de Uso</a><a href="reembolso.html">Reembolso</a><a href="mailto:okada.bruno@gmail.com">Contato</a></div></div>
+      <div class="footerrow"><div><strong>Meu Cálculo Lucro</strong><br>Ferramenta de apoio à análise de rentabilidade.</div><div class="footlinks"><a href="#recursos">Recursos</a><a href="#transparencia">Transparência</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de Uso</a><a href="reembolso.html">Reembolso</a><a href="#contato">Contato</a></div></div>
       <p class="disclaimer">Meu Cálculo Lucro é uma ferramenta independente e não é afiliada, patrocinada ou endossada pelo Mercado Livre. Os resultados são estimativas e não garantem lucro; confira os valores antes de decisões comerciais.</p>
       <p class="disclaimer">© 2026 Meu Cálculo Lucro.</p>
     </div>
   </footer>
+  <script>
+  (function () {
+    var form = document.getElementById('contatoForm');
+    if (!form || !window.fetch) return;
+    var aberto = Date.now();
+    var status = document.getElementById('cStatus');
+    var botao = document.getElementById('cEnviar');
+    function mostrar(texto, tipo) { status.textContent = texto; status.className = 'cstatus ' + (tipo || ''); }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var dados = {
+        nome: form.nome.value.trim(), email: form.email.value.trim(), assunto: form.assunto.value,
+        mensagem: form.mensagem.value.trim(), website: form.website.value, t: Date.now() - aberto
+      };
+      if (dados.nome.length < 2) return mostrar('Informe seu nome.', 'err');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(dados.email)) return mostrar('Informe um e-mail válido para a resposta.', 'err');
+      if (dados.mensagem.length < 10) return mostrar('Escreva a mensagem (pelo menos 10 letras).', 'err');
+      botao.disabled = true; mostrar('Enviando...');
+      fetch(form.getAttribute('data-api') + '/api/contato', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados)
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (r) {
+          if (r.ok && r.j.sucesso) { form.reset(); mostrar('✅ Mensagem enviada. Responderemos no seu e-mail.', 'ok'); }
+          else mostrar(r.j.mensagem || 'Não foi possível enviar agora. Tente de novo em alguns minutos.', 'err');
+        })
+        .catch(function () { mostrar('Sem conexão com o servidor. Tente de novo em alguns minutos.', 'err'); })
+        .then(function () { botao.disabled = false; });
+    });
+  })();
+  </script>
 </body>
 </html>
