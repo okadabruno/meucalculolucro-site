@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Como calcular a alíquota efetiva do Simples Nacional (Anexo I) para vender no Mercado Livre: fórmula, tabela 2026, exemplos por faturamento, ICMS-ST, MEI e o que muda em 2027.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://meucalculolucro.com.br/simples-nacional-mercado-livre.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Simples Nacional para vendedor do Mercado Livre">
+  <meta property="og:description" content="Fórmula da alíquota efetiva, tabela do Anexo I, exemplos e o que muda em 2027.">
+  <meta property="og:url" content="https://meucalculolucro.com.br/simples-nacional-mercado-livre.html">
+  <title>Simples Nacional para vendedor do Mercado Livre: alíquota efetiva | Meu Cálculo Lucro</title>
+  <style>
+    :root { --ink: #101827; --muted: #526174; --line: #e2e8f0; --green: #13845b; --green-dark: #08734d; --green-soft: #eaf8f1; --bg: #f6f8fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; line-height: 1.65; }
+    a { color: var(--green-dark); }
+    header { background: #fff; border-bottom: 1px solid var(--line); }
+    .wrap { width: min(820px, calc(100% - 40px)); margin: 0 auto; }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; letter-spacing: -.5px; font-size: 18px; color: var(--ink); }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: #fff; background: linear-gradient(145deg, #16a36c, #08734d); }
+    .brand span span { color: var(--green); }
+    .back { font-size: 14px; font-weight: 700; text-decoration: none; }
+    main { padding: 44px 0 64px; }
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; letter-spacing: -1.2px; margin: 0 0 8px; }
+    .updated { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+    .summary { background: var(--green-soft); border: 1px solid #ccebd9; border-radius: 16px; padding: 18px 22px; margin-bottom: 34px; }
+    .summary ul { margin: 8px 0 0; padding-left: 20px; }
+    h2 { font-size: 21px; letter-spacing: -.3px; margin: 34px 0 10px; }
+    p, li { font-size: 15.5px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14.5px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { background: #f1f5f9; font-size: 13px; }
+    tr:last-child td { border-bottom: 0; }
+    footer { padding: 26px 0; background: #101827; color: #cbd5e1; font-size: 13px; }
+    footer a { color: #e2e8f0; }
+    @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border-bottom: 0; padding: 6px 12px; } tr { border-bottom: 1px solid var(--line); padding: 6px 0; } td:first-child { font-weight: 800; padding-top: 10px; } }
+    .formula { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; padding: 14px 18px; font-size: 15.5px; margin: 14px 0; }
+    .num { text-align: right; white-space: nowrap; }
+    tr.total td { font-weight: 800; background: #f8fafc; }
+    .note { color: var(--muted); font-size: 14px; }
+    .cta { background: #101827; color: #fff; border-radius: 18px; padding: 26px; margin: 40px 0 10px; text-align: center; }
+    .cta h2 { margin-top: 0; color: #fff; }
+    .cta p { color: #cbd5e1; }
+    .btn { display: inline-block; background: var(--green); color: #fff; text-decoration: none; font-weight: 800; border-radius: 12px; padding: 13px 22px; }
+    .btn:hover { background: var(--green-dark); }
+    details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0; }
+    summary { font-weight: 800; cursor: pointer; }
+    nav.toc { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; font-size: 14.5px; }
+    nav.toc ol { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Simples Nacional para vendedor do Mercado Livre: como calcular a alíquota efetiva", "dateModified": "2026-12-22", "inLanguage": "pt-BR", "mainEntityOfPage": "https://meucalculolucro.com.br/simples-nacional-mercado-livre.html", "publisher": {"@type": "Organization", "name": "Meu Cálculo Lucro", "url": "https://meucalculolucro.com.br/"}}
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Qual imposto usar no cálculo de lucro se estou no Simples Nacional?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A alíquota efetiva do Anexo I: (faturamento dos últimos 12 meses × alíquota da faixa − parcela a deduzir) ÷ faturamento dos últimos 12 meses. Exemplo: com R$ 250 mil, a alíquota efetiva é 4,92%, e não 7,3%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Qual anexo do Simples usa quem vende no Mercado Livre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quem revende mercadorias normalmente usa o Anexo I (comércio). Quem fabrica o que vende pode estar no Anexo II. Confirme com seu contador."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "A alíquota efetiva muda todo mês?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sim. Ela usa o faturamento dos 12 meses anteriores, que muda a cada mês."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O Simples muda em 2027 com a Reforma Tributária?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No Simples puro, as faixas 1 a 5 do Anexo I continuam iguais em 2027; muda a divisão interna do DAS. Quem optou pelo Simples Híbrido paga IBS e CBS por fora. Para a 6ª faixa e o seu caso, confirme com seu contador."
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M$</span><span>Meu Cálculo <span>Lucro</span></span></a>
+      <a class="back" href="index.html">← Voltar ao site</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Simples Nacional para vendedor do Mercado Livre: como calcular a alíquota efetiva</h1>
+    <p class="updated">Atualizado em 22/12/2026. Isto é uma orientação geral; para o seu caso, confirme com seu contador.</p>
+    <div class="summary"><strong>Resumo</strong>
+      <ul>
+        <li>No Simples Nacional, o imposto de cada venda é a <strong>alíquota efetiva</strong>, não a da tabela.</li>
+        <li>Ela é calculada com o faturamento dos <strong>últimos 12 meses</strong> (RBT12) e muda todo mês.</li>
+        <li>Quem vende mercadorias no Mercado Livre normalmente usa o <strong>Anexo I</strong> (comércio).</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="Nesta página"><strong>Nesta página</strong>
+      <ol>
+        <li><a href="#formula">A fórmula da alíquota efetiva</a></li>
+        <li><a href="#tabela">Tabela do Anexo I (comércio)</a></li>
+        <li><a href="#exemplos">Exemplos por faturamento</a></li>
+        <li><a href="#casos">Casos especiais</a></li>
+        <li><a href="#reforma">O que muda em 2027</a></li>
+        <li><a href="#perguntas">Perguntas frequentes</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="formula">1. A fórmula da alíquota efetiva</h2>
+    <div class="formula"><strong>Alíquota efetiva</strong> = (RBT12 × alíquota da faixa − parcela a deduzir) ÷ RBT12</div>
+    <p><strong>RBT12</strong> é a receita bruta dos 12 meses anteriores ao mês da venda. Como ela muda todo mês, a alíquota efetiva também muda: refaça a conta mensalmente ou sempre que o faturamento mudar bastante.</p>
+
+    <h2 id="tabela">2. Tabela do Anexo I (comércio)</h2>
+    <p>Valores da Lei Complementar 123/2006, Anexo I:</p>
+    <table>
+      <thead><tr><th>Faixa</th><th>Faturamento em 12 meses até</th><th class="num">Alíquota</th><th class="num">Parcela a deduzir</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>R$ 180.000,00</td><td class="num">4,00%</td><td class="num">—</td></tr>
+        <tr><td>2</td><td>R$ 360.000,00</td><td class="num">7,30%</td><td class="num">R$ 5.940,00</td></tr>
+        <tr><td>3</td><td>R$ 720.000,00</td><td class="num">9,50%</td><td class="num">R$ 13.860,00</td></tr>
+        <tr><td>4</td><td>R$ 1.800.000,00</td><td class="num">10,70%</td><td class="num">R$ 22.500,00</td></tr>
+        <tr><td>5</td><td>R$ 3.600.000,00</td><td class="num">14,30%</td><td class="num">R$ 87.300,00</td></tr>
+        <tr><td>6</td><td>R$ 4.800.000,00</td><td class="num">19,00%</td><td class="num">R$ 378.000,00</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="exemplos">3. Exemplos por faturamento</h2>
+    <table>
+      <thead><tr><th>Faturamento em 12 meses</th><th>Conta</th><th class="num">Alíquota efetiva</th></tr></thead>
+      <tbody>
+        <tr><td>R$ 120.000</td><td>Faixa 1: alíquota direta</td><td class="num">4,00%</td></tr>
+        <tr><td>R$ 250.000</td><td>(250.000 × 7,3% − 5.940) ÷ 250.000</td><td class="num">4,92%</td></tr>
+        <tr><td>R$ 500.000</td><td>(500.000 × 9,5% − 13.860) ÷ 500.000</td><td class="num">6,73%</td></tr>
+        <tr><td>R$ 1.000.000</td><td>(1.000.000 × 10,7% − 22.500) ÷ 1.000.000</td><td class="num">8,45%</td></tr>
+      </tbody>
+    </table>
+    <p>Quem faturou R$ 250 mil e usa 7,3% no cálculo está superestimando o imposto em quase 2,4 pontos: o produto parece menos lucrativo do que é, e o preço sai mais alto que o necessário.</p>
+
+    <h2 id="casos">4. Casos especiais</h2>
+    <ul>
+      <li><strong>ICMS por substituição tributária e PIS/Cofins monofásico:</strong> se parte dos seus produtos se enquadra, essa parte do imposto não é paga de novo no DAS, e o imposto real fica menor que o da tabela. Confirme com seu contador.</li>
+      <li><strong>Acima de R$ 3,6 milhões:</strong> o ICMS passa a ser pago fora do Simples, pelas regras do seu estado.</li>
+      <li><strong>MEI:</strong> paga um valor fixo por mês (DAS). Para o cálculo por venda, divida o DAS pelas vendas previstas no mês.</li>
+      <li><strong>Venda como pessoa física (CPF):</strong> não há DAS, mas a renda entra no Imposto de Renda da pessoa física. Para quem vende com frequência, o comum é formalizar como MEI ou empresa: converse com um contador.</li>
+    </ul>
+
+    <h2 id="reforma">5. O que muda em 2027</h2>
+    <ul>
+      <li><strong>Simples Nacional “puro”:</strong> as faixas 1 a 5 da tabela continuam iguais. O que muda é a divisão interna do DAS (a CBS entra no lugar do PIS/Cofins). Para a 6ª faixa, algumas fontes indicam 18,90% a partir de 2027: confirme com seu contador.</li>
+      <li><strong>Simples Híbrido:</strong> quem optou paga IBS e CBS por fora do DAS, e a conta é diferente da tabela acima.</li>
+      <li><strong>Nota fiscal:</strong> o destaque de IBS e CBS na NF-e de empresas do Simples passa a ser obrigatório em 2027. Confira no Mercado Livre se o seu regime está como Simples Nacional e se o NCM de cada produto está certo, porque o emissor usa essas informações.</li>
+    </ul>
+    <p>Com a alíquota efetiva em mãos, veja <a href="como-calcular-lucro-mercado-livre.html">como calcular o lucro</a> e <a href="preco-de-venda-mercado-livre.html">o preço de venda</a> de cada produto.</p>
+
+    <div class="cta">
+      <h2>A calculadora faz essa conta para você</h2>
+      <p>Informe o faturamento dos últimos 12 meses e ela calcula a alíquota efetiva do Anexo I e usa no lucro de cada produto.</p>
+      <a class="btn" href="https://script.google.com/macros/s/AKfycbwBayeB4qLuxcYnueSxXZAxPHGEBUJaFFpqgzjs0SEUJxZTM9pC7LfemTu-p15ztlQq/exec?acao=app" target="_blank" rel="noopener">Abrir a calculadora grátis ↗</a>
+    </div>
+
+    <h2 id="perguntas">Perguntas frequentes</h2>
+    <details><summary>Qual imposto usar no cálculo de lucro se estou no Simples Nacional?</summary><p>A alíquota efetiva do Anexo I: (faturamento dos últimos 12 meses × alíquota da faixa − parcela a deduzir) ÷ faturamento dos últimos 12 meses. Exemplo: com R$ 250 mil, a alíquota efetiva é 4,92%, e não 7,3%.</p></details>
+    <details><summary>Qual anexo do Simples usa quem vende no Mercado Livre?</summary><p>Quem revende mercadorias normalmente usa o Anexo I (comércio). Quem fabrica o que vende pode estar no Anexo II. Confirme com seu contador.</p></details>
+    <details><summary>A alíquota efetiva muda todo mês?</summary><p>Sim. Ela usa o faturamento dos 12 meses anteriores, que muda a cada mês.</p></details>
+    <details><summary>O Simples muda em 2027 com a Reforma Tributária?</summary><p>No Simples puro, as faixas 1 a 5 do Anexo I continuam iguais em 2027; muda a divisão interna do DAS. Quem optou pelo Simples Híbrido paga IBS e CBS por fora. Para a 6ª faixa e o seu caso, confirme com seu contador.</p></details>
+
+    <h2>Leia também</h2>
+    <ul>
+      <li><a href="como-calcular-lucro-mercado-livre.html">Como calcular o lucro no Mercado Livre (passo a passo)</a></li>
+      <li><a href="taxas-mercado-livre.html">Taxas do Mercado Livre: Clássico, Premium e custos de envio</a></li>
+      <li><a href="preco-de-venda-mercado-livre.html">Como calcular o preço de venda no Mercado Livre</a></li>
+    </ul>
+  </main>
+  <footer>
+    <div class="wrap">Meu Cálculo Lucro é uma ferramenta independente e não é afiliada, patrocinada ou endossada pelo Mercado Livre, pela Shopee ou pela Amazon. · <a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="index.html#contato">Contato</a> · <a href="index.html">Voltar ao site</a></div>
+  </footer>
+</body>
+</html>

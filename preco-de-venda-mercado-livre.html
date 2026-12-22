@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fórmula do preço de venda no Mercado Livre com tarifa, imposto e margem desejada, exemplo em números, preço mínimo sem prejuízo e o erro de somar porcentagens ao custo.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://meucalculolucro.com.br/preco-de-venda-mercado-livre.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Como calcular o preço de venda no Mercado Livre">
+  <meta property="og:description" content="Fórmula, exemplo em números, preço mínimo e o erro de somar porcentagens.">
+  <meta property="og:url" content="https://meucalculolucro.com.br/preco-de-venda-mercado-livre.html">
+  <title>Como calcular o preço de venda no Mercado Livre (fórmula e exemplo) | Meu Cálculo Lucro</title>
+  <style>
+    :root { --ink: #101827; --muted: #526174; --line: #e2e8f0; --green: #13845b; --green-dark: #08734d; --green-soft: #eaf8f1; --bg: #f6f8fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; line-height: 1.65; }
+    a { color: var(--green-dark); }
+    header { background: #fff; border-bottom: 1px solid var(--line); }
+    .wrap { width: min(820px, calc(100% - 40px)); margin: 0 auto; }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; letter-spacing: -.5px; font-size: 18px; color: var(--ink); }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: #fff; background: linear-gradient(145deg, #16a36c, #08734d); }
+    .brand span span { color: var(--green); }
+    .back { font-size: 14px; font-weight: 700; text-decoration: none; }
+    main { padding: 44px 0 64px; }
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; letter-spacing: -1.2px; margin: 0 0 8px; }
+    .updated { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+    .summary { background: var(--green-soft); border: 1px solid #ccebd9; border-radius: 16px; padding: 18px 22px; margin-bottom: 34px; }
+    .summary ul { margin: 8px 0 0; padding-left: 20px; }
+    h2 { font-size: 21px; letter-spacing: -.3px; margin: 34px 0 10px; }
+    p, li { font-size: 15.5px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14.5px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { background: #f1f5f9; font-size: 13px; }
+    tr:last-child td { border-bottom: 0; }
+    footer { padding: 26px 0; background: #101827; color: #cbd5e1; font-size: 13px; }
+    footer a { color: #e2e8f0; }
+    @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border-bottom: 0; padding: 6px 12px; } tr { border-bottom: 1px solid var(--line); padding: 6px 0; } td:first-child { font-weight: 800; padding-top: 10px; } }
+    .formula { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; padding: 14px 18px; font-size: 15.5px; margin: 14px 0; }
+    .num { text-align: right; white-space: nowrap; }
+    tr.total td { font-weight: 800; background: #f8fafc; }
+    .note { color: var(--muted); font-size: 14px; }
+    .cta { background: #101827; color: #fff; border-radius: 18px; padding: 26px; margin: 40px 0 10px; text-align: center; }
+    .cta h2 { margin-top: 0; color: #fff; }
+    .cta p { color: #cbd5e1; }
+    .btn { display: inline-block; background: var(--green); color: #fff; text-decoration: none; font-weight: 800; border-radius: 12px; padding: 13px 22px; }
+    .btn:hover { background: var(--green-dark); }
+    details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0; }
+    summary { font-weight: 800; cursor: pointer; }
+    nav.toc { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; font-size: 14.5px; }
+    nav.toc ol { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Como calcular o preço de venda no Mercado Livre", "dateModified": "2026-12-22", "inLanguage": "pt-BR", "mainEntityOfPage": "https://meucalculolucro.com.br/preco-de-venda-mercado-livre.html", "publisher": {"@type": "Organization", "name": "Meu Cálculo Lucro", "url": "https://meucalculolucro.com.br/"}}
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Como calcular o preço de venda no Mercado Livre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some os custos em reais (produto, embalagem, frete que você paga) e divida por (1 − tarifa de venda − imposto − margem desejada). Exemplo: R$ 92 ÷ (1 − 0,14 − 0,0492 − 0,15) = R$ 139,23 para 15% de margem."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Por que não posso só somar as porcentagens ao custo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Porque a tarifa do Mercado Livre e o imposto são cobrados sobre o preço de venda, não sobre o custo. Somando porcentagens ao custo, o lucro final sai bem menor que o planejado."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O que é o preço mínimo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "É o menor preço sem prejuízo: custos em reais ÷ (1 − tarifa − imposto). Abaixo dele, cada venda perde dinheiro."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Margem e markup são a mesma coisa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Não. A margem é o lucro dividido pelo preço de venda. O markup é quanto você multiplica o custo. Para não errar, defina a margem que você quer sobre o preço e use a fórmula da divisão."
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M$</span><span>Meu Cálculo <span>Lucro</span></span></a>
+      <a class="back" href="index.html">← Voltar ao site</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Como calcular o preço de venda no Mercado Livre</h1>
+    <p class="updated">Atualizado em 22/12/2026.</p>
+    <div class="summary"><strong>Resumo</strong>
+      <ul>
+        <li>Some os custos em reais (produto, embalagem, frete que você paga) e <strong>divida por (1 − percentuais)</strong>.</li>
+        <li>Os percentuais são a tarifa do Mercado Livre, o imposto e a margem que você quer.</li>
+        <li><strong>Não some porcentagens ao custo</strong>: esse é o erro mais comum, e o lucro sai bem menor que o planejado.</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="Nesta página"><strong>Nesta página</strong>
+      <ol>
+        <li><a href="#formula">A fórmula do preço de venda</a></li>
+        <li><a href="#exemplo">Exemplo em números</a></li>
+        <li><a href="#erro">O erro de somar porcentagens</a></li>
+        <li><a href="#minimo">Preço mínimo (sem prejuízo)</a></li>
+        <li><a href="#cuidados">Cuidados no Mercado Livre</a></li>
+        <li><a href="#perguntas">Perguntas frequentes</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="formula">1. A fórmula do preço de venda</h2>
+    <p>No Mercado Livre, parte dos custos é em reais e parte é uma porcentagem do preço. As porcentagens crescem junto com o preço, então a conta é uma divisão:</p>
+    <div class="formula"><strong>Preço de venda</strong> = custos em reais ÷ (1 − tarifa de venda − imposto − margem desejada)</div>
+    <ul>
+      <li><strong>Custos em reais:</strong> custo do produto, embalagem, frete que você paga e custo por unidade do Mercado Livre, quando houver.</li>
+      <li><strong>Percentuais:</strong> tarifa de venda (Clássico ou Premium), imposto (no Simples, a <a href="simples-nacional-mercado-livre.html">alíquota efetiva</a>) e a margem de lucro que você quer sobre o preço.</li>
+    </ul>
+
+    <h2 id="exemplo">2. Exemplo em números</h2>
+    <p>Um produto que custa R$ 70, com R$ 2 de embalagem e R$ 20 de frete pago pelo vendedor: R$ 92 de custos em reais. Anúncio Clássico com tarifa de 14%, Simples Nacional com alíquota efetiva de 4,92% (números de exemplo).</p>
+    <table>
+      <thead><tr><th>Margem desejada</th><th class="num">Conta</th><th class="num">Preço de venda</th><th class="num">Lucro por venda</th></tr></thead>
+      <tbody>
+        <tr><td>10%</td><td class="num">92 ÷ (1 − 0,14 − 0,0492 − 0,10)</td><td class="num">R$ 129,43</td><td class="num">R$ 12,94</td></tr>
+        <tr><td>15%</td><td class="num">92 ÷ (1 − 0,14 − 0,0492 − 0,15)</td><td class="num">R$ 139,23</td><td class="num">R$ 20,88</td></tr>
+        <tr><td>20%</td><td class="num">92 ÷ (1 − 0,14 − 0,0492 − 0,20)</td><td class="num">R$ 150,62</td><td class="num">R$ 30,12</td></tr>
+      </tbody>
+    </table>
+    <p>Conferindo a linha de 15%: R$ 139,23 − R$ 19,49 de tarifa (14%) − R$ 6,85 de imposto (4,92%) − R$ 92,00 de custos = <strong>R$ 20,89</strong>, que são 15% do preço (a diferença de 1 centavo é de arredondamento).</p>
+
+    <h2 id="erro">3. O erro de somar porcentagens</h2>
+    <p>Muita gente faz “custo + 14% + 4,92% + 15%”: R$ 92 × 1,3392 = <strong>R$ 123,21</strong>. Parece certo, mas a tarifa e o imposto são cobrados sobre o preço final, não sobre o custo:</p>
+    <div class="formula">R$ 123,21 − 14% − 4,92% − R$ 92,00 = <strong>R$ 7,90 de lucro</strong>, ou seja, 6,4% de margem, e não os 15% planejados.</div>
+
+    <h2 id="minimo">4. Preço mínimo (sem prejuízo)</h2>
+    <p>O preço mínimo é a mesma fórmula com margem zero. No exemplo: 92 ÷ (1 − 0,14 − 0,0492) = <strong>R$ 113,47</strong>. Abaixo disso, cada venda dá prejuízo. É o valor que você precisa conhecer antes de entrar em promoção ou baixar o preço para competir.</p>
+
+    <h2 id="cuidados">5. Cuidados no Mercado Livre</h2>
+    <ul>
+      <li><strong>O degrau dos R$ 79:</strong> abaixo de R$ 79 há um custo por unidade; a partir de R$ 79, o comprador tem frete grátis e o vendedor paga parte do frete. Se o preço calculado ficar perto de R$ 79, refaça a conta com os custos do outro lado do degrau. Veja <a href="taxas-mercado-livre.html">as taxas do Mercado Livre</a>.</li>
+      <li><strong>A tarifa muda com a categoria e o tipo de anúncio:</strong> use a porcentagem certa do seu produto.</li>
+      <li><strong>Promoções e cupons</strong> reduzem o preço, mas não os custos em reais: calcule a margem com o preço com desconto.</li>
+      <li><strong>Devoluções e anúncios patrocinados</strong> também custam. Se forem frequentes, inclua uma estimativa por venda nos custos em reais.</li>
+    </ul>
+
+    <div class="cta">
+      <h2>Deixe a calculadora achar o preço</h2>
+      <p>Ela consulta a tarifa oficial do Mercado Livre e calcula o preço de equilíbrio e o preço para a sua meta de margem, inclusive perto do degrau dos R$ 79.</p>
+      <a class="btn" href="https://script.google.com/macros/s/AKfycbwBayeB4qLuxcYnueSxXZAxPHGEBUJaFFpqgzjs0SEUJxZTM9pC7LfemTu-p15ztlQq/exec?acao=app" target="_blank" rel="noopener">Abrir a calculadora grátis ↗</a>
+    </div>
+
+    <h2 id="perguntas">Perguntas frequentes</h2>
+    <details><summary>Como calcular o preço de venda no Mercado Livre?</summary><p>Some os custos em reais (produto, embalagem, frete que você paga) e divida por (1 − tarifa de venda − imposto − margem desejada). Exemplo: R$ 92 ÷ (1 − 0,14 − 0,0492 − 0,15) = R$ 139,23 para 15% de margem.</p></details>
+    <details><summary>Por que não posso só somar as porcentagens ao custo?</summary><p>Porque a tarifa do Mercado Livre e o imposto são cobrados sobre o preço de venda, não sobre o custo. Somando porcentagens ao custo, o lucro final sai bem menor que o planejado.</p></details>
+    <details><summary>O que é o preço mínimo?</summary><p>É o menor preço sem prejuízo: custos em reais ÷ (1 − tarifa − imposto). Abaixo dele, cada venda perde dinheiro.</p></details>
+    <details><summary>Margem e markup são a mesma coisa?</summary><p>Não. A margem é o lucro dividido pelo preço de venda. O markup é quanto você multiplica o custo. Para não errar, defina a margem que você quer sobre o preço e use a fórmula da divisão.</p></details>
+
+    <h2>Leia também</h2>
+    <ul>
+      <li><a href="como-calcular-lucro-mercado-livre.html">Como calcular o lucro no Mercado Livre (passo a passo)</a></li>
+      <li><a href="taxas-mercado-livre.html">Taxas do Mercado Livre: Clássico, Premium e custos de envio</a></li>
+      <li><a href="simples-nacional-mercado-livre.html">Simples Nacional para vendedor do Mercado Livre: alíquota efetiva</a></li>
+    </ul>
+  </main>
+  <footer>
+    <div class="wrap">Meu Cálculo Lucro é uma ferramenta independente e não é afiliada, patrocinada ou endossada pelo Mercado Livre, pela Shopee ou pela Amazon. · <a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="index.html#contato">Contato</a> · <a href="index.html">Voltar ao site</a></div>
+  </footer>
+</body>
+</html>
