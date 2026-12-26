@@ -66,6 +66,19 @@
     .metric.main { grid-column: span 2; background: linear-gradient(135deg, #effaf4, #fff); border-color: #c9ead8; }
     .metric.main strong { color: var(--green-dark); font-size: 34px; }
     .preview-foot { color: var(--muted); font-size: 11px; padding: 13px 5px 1px; }
+    .preview-foot a { color: var(--green-dark); font-weight: 800; }
+    .qc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 8px; }
+    .qc-form label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .qc-form input { font: inherit; font-size: 17px; font-weight: 700; padding: 10px 12px; border: 1px solid #cfd9e3; border-radius: 11px; background: #fbfcfe; color: var(--ink); width: 100%; box-sizing: border-box; min-width: 0; }
+    .qc-form input:focus { outline: 2px solid #9fdcc0; border-color: var(--green); background: #fff; }
+    .qc-form input.qc-erro { border-color: #d14343; background: #fff5f5; }
+    .qc-hint { color: var(--muted); font-size: 11.5px; margin: 0 2px 12px; line-height: 1.45; }
+    .metric.qc-neg { background: #fff5f5; border-color: #f3c4c4; }
+    .metric.qc-neg strong { color: #b42318; }
+    .guias .cards { grid-template-columns: repeat(4, 1fr); }
+    .card.guia { text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: border-color .15s ease, transform .15s ease; }
+    .card.guia:hover { border-color: var(--green); transform: translateY(-2px); }
+    .card.guia span { margin-top: auto; padding-top: 14px; color: var(--green-dark); font-weight: 800; font-size: 14px; }
     .trustbar { background: #fff; border-bottom: 1px solid var(--line); }
     .trustrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 22px 0; }
     .trustitem { display: flex; align-items: center; gap: 12px; color: var(--ink-2); font-weight: 750; font-size: 13px; }
@@ -145,7 +158,7 @@
       .hero-grid { grid-template-columns: 1fr; gap: 36px; }
       .preview { max-width: 610px; width: 100%; margin: 0 auto; transform: none; }
       .trustrow { grid-template-columns: 1fr; gap: 13px; }
-      .cards, .steps { grid-template-columns: 1fr; }
+      .cards, .steps, .guias .cards { grid-template-columns: 1fr; }
       .transparency-grid { grid-template-columns: 1fr; }
       .marketbox, .probox, .plans { grid-template-columns: 1fr; }
       .marketbox .btn { justify-self: start; }
@@ -198,10 +211,10 @@
         <div>
           <div class="eyebrow"><span aria-hidden="true">●</span> Para vendedores do Mercado Livre</div>
           <h1>Descubra o preço mínimo <span class="highlight">de cada produto.</span></h1>
-          <p class="hero-copy">A calculadora consulta no Mercado Livre a comissão e a tarifa fixa oficiais da sua categoria e mostra seu lucro, sua margem e o menor preço para não ter prejuízo.</p>
+          <p class="hero-copy">A calculadora consulta no Mercado Livre a comissão e a tarifa fixa oficiais da sua categoria e mostra seu lucro, sua margem e o menor preço para não ter prejuízo. Sem o erro mais comum: somar as porcentagens em cima do custo.</p>
           <div class="hero-actions">
             <a class="btn" href="https://script.google.com/macros/s/AKfycbwBayeB4qLuxcYnueSxXZAxPHGEBUJaFFpqgzjs0SEUJxZTM9pC7LfemTu-p15ztlQq/exec?acao=app" target="_blank" rel="noopener">Criar conta grátis <span aria-hidden="true">↗</span></a>
-            <a class="btn secondary" href="#como-funciona">Ver como funciona</a>
+            <a class="btn secondary" href="#conta-rapida">Fazer uma conta rápida</a>
           </div>
           <p class="hero-note">A calculadora abre em um endereço seguro do Google (script.google.com). O aviso em inglês no topo da página é padrão do Google.</p>
           <div class="microproof">
@@ -210,16 +223,21 @@
             <span><b class="check">✓</b> Grátis para começar</span>
           </div>
         </div>
-        <div class="preview" aria-label="Exemplo ilustrativo de um resultado da calculadora">
-          <div class="preview-top"><span class="preview-label">Resultado de um produto</span><span class="status">EXEMPLO</span></div>
-          <div class="metric-grid">
-            <div class="metric"><small>Preço de venda</small><strong>R$ 100,00</strong></div>
-            <div class="metric"><small>Custos considerados</small><strong>R$ 76,50</strong></div>
-            <div class="metric main"><small>Lucro estimado por venda</small><strong>R$ 23,50</strong></div>
-            <div class="metric"><small>Margem estimada</small><strong>23,50%</strong></div>
-            <div class="metric"><small>Preço mínimo</small><strong>R$ 79,00</strong></div>
+        <div class="preview" id="conta-rapida" aria-label="Conta rápida de lucro">
+          <div class="preview-top"><span class="preview-label">Conta rápida, sem cadastro</span><span class="status">GRÁTIS</span></div>
+          <form class="qc-form" id="qcForm" onsubmit="return false">
+            <label>Preço de venda (R$)<input id="qcPreco" inputmode="decimal" autocomplete="off" value="139,23"></label>
+            <label>Custos em reais (R$)<input id="qcCusto" inputmode="decimal" autocomplete="off" value="92,00"></label>
+            <label>Tarifa do Mercado Livre (%)<input id="qcTarifa" inputmode="decimal" autocomplete="off" value="14"></label>
+            <label>Imposto (%)<input id="qcImposto" inputmode="decimal" autocomplete="off" value="4,92"></label>
+          </form>
+          <p class="qc-hint">Custos em reais: produto, embalagem, frete que você paga e, abaixo de R$ 79, o custo por unidade do Mercado Livre.</p>
+          <div class="metric-grid" aria-live="polite">
+            <div class="metric main" id="qcLucroBox"><small>Lucro por venda</small><strong id="qcLucro">R$ 20,89</strong></div>
+            <div class="metric"><small>Margem</small><strong id="qcMargem">15,00%</strong></div>
+            <div class="metric"><small>Preço mínimo</small><strong id="qcMinimo">R$ 113,47</strong></div>
           </div>
-          <div class="preview-foot">Valores ilustrativos.</div>
+          <div class="preview-foot">Conta simplificada, com a tarifa que você informar. <a href="https://script.google.com/macros/s/AKfycbwBayeB4qLuxcYnueSxXZAxPHGEBUJaFFpqgzjs0SEUJxZTM9pC7LfemTu-p15ztlQq/exec?acao=app" target="_blank" rel="noopener">Crie a conta grátis</a> para usar a tarifa oficial da sua categoria, com as faixas de preço do Mercado Livre.</div>
         </div>
       </div>
     </section>
@@ -261,6 +279,22 @@
           <article class="step"><div class="step-number">1</div><h3>Crie a conta e informe o produto</h3><p>Crie sua conta grátis e digite o nome do produto, o preço e quanto ele custa para você. A calculadora sugere a categoria do Mercado Livre.</p></article>
           <article class="step"><div class="step-number">2</div><h3>Tarifas consultadas</h3><p>A comissão e a tarifa fixa oficiais são consultadas no Mercado Livre. Se a consulta não for possível, o resultado aparece marcado como estimativa.</p></article>
           <article class="step"><div class="step-number">3</div><h3>Decida o preço</h3><p>Veja lucro, margem, preço mínimo e preço-meta, e teste cenários antes de mudar o preço do anúncio.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="guias" id="guias">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Guias grátis</div>
+          <h2>Aprenda a fazer a conta certa</h2>
+          <p>Explicações curtas, com exemplos em números.</p>
+        </div>
+        <div class="cards">
+          <a class="card guia" href="como-calcular-lucro-mercado-livre.html"><h3>Como calcular o lucro</h3><p>Comissão, frete e imposto, passo a passo.</p><span>Ler o guia →</span></a>
+          <a class="card guia" href="preco-de-venda-mercado-livre.html"><h3>Preço de venda</h3><p>A fórmula da divisão e o preço mínimo sem prejuízo.</p><span>Ler o guia →</span></a>
+          <a class="card guia" href="taxas-mercado-livre.html"><h3>Taxas do Mercado Livre</h3><p>Clássico ou Premium e os custos de envio.</p><span>Ler o guia →</span></a>
+          <a class="card guia" href="simples-nacional-mercado-livre.html"><h3>Simples Nacional</h3><p>Como achar a alíquota efetiva do seu imposto.</p><span>Ler o guia →</span></a>
         </div>
       </div>
     </section>
@@ -421,6 +455,40 @@
         .catch(function () { mostrar('Sem conexão com o servidor. Tente de novo em alguns minutos.', 'err'); })
         .then(function () { botao.disabled = false; });
     });
+  })();
+  </script>
+  <script>
+  (function () {
+    var ids = ['qcPreco', 'qcCusto', 'qcTarifa', 'qcImposto'];
+    var campos = ids.map(function (id) { return document.getElementById(id); });
+    if (campos.some(function (c) { return !c; })) return;
+    function num(v) {
+      v = String(v || '').replace(/[R$%\s]/g, '');
+      if (v.indexOf(',') >= 0) v = v.replace(/\./g, '').replace(',', '.');
+      else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, '');
+      var n = parseFloat(v);
+      return isFinite(n) ? n : NaN;
+    }
+    function reais(n) { return (n < 0 ? '−R$ ' : 'R$ ') + Math.abs(n).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function pct(n) { return n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%'; }
+    var out = { lucro: document.getElementById('qcLucro'), margem: document.getElementById('qcMargem'),
+                minimo: document.getElementById('qcMinimo'), caixa: document.getElementById('qcLucroBox') };
+    function calcular() {
+      var v = campos.map(function (c) { return num(c.value); });
+      var preco = v[0], custo = v[1], tarifa = v[2] / 100, imposto = v[3] / 100;
+      var ok = [preco > 0, custo >= 0, v[2] >= 0 && v[2] < 100, v[3] >= 0 && v[3] < 100];
+      campos.forEach(function (c, i) { c.classList.toggle('qc-erro', !ok[i] && c.value.trim() !== ''); });
+      if (ok.indexOf(false) >= 0) { out.lucro.textContent = '—'; out.margem.textContent = '—'; out.minimo.textContent = '—'; out.caixa.classList.remove('qc-neg'); return; }
+      var lucro = preco - custo - preco * (tarifa + imposto);
+      var resto = 1 - tarifa - imposto;
+      out.lucro.textContent = reais(lucro);
+      out.margem.textContent = pct(lucro / preco * 100);
+      out.minimo.textContent = resto > 0 ? reais(custo / resto) : '—';
+      out.caixa.classList.toggle('qc-neg', lucro < 0);
+      out.caixa.querySelector('small').textContent = lucro < 0 ? 'Prejuízo por venda' : 'Lucro por venda';
+    }
+    campos.forEach(function (c) { c.addEventListener('input', calcular); });
+    calcular();
   })();
   </script>
 </body>
