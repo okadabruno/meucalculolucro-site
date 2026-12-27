@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quanto de desconto dá para dar no Mercado Livre sem prejuízo? Fórmula do desconto máximo, exemplo em números, quanto o lucro cai com 5%, 10% e 15% e quantas vendas a mais você precisa.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://meucalculolucro.com.br/promocao-desconto-mercado-livre.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Promoção no Mercado Livre: até quanto de desconto sem prejuízo">
+  <meta property="og:description" content="10% de desconto pode cortar o lucro pela metade. Veja a conta e o desconto máximo.">
+  <meta property="og:url" content="https://meucalculolucro.com.br/promocao-desconto-mercado-livre.html">
+  <meta property="og:image" content="https://meucalculolucro.com.br/img/previa-site.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Meu Cálculo Lucro: descubra o preço mínimo de cada produto no Mercado Livre">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Meu Cálculo Lucro">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Promoção no Mercado Livre: até quanto de desconto sem prejuízo | Meu Cálculo Lucro</title>
+  <style>
+    :root { --ink: #101827; --muted: #526174; --line: #e2e8f0; --green: #13845b; --green-dark: #08734d; --green-soft: #eaf8f1; --bg: #f6f8fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; line-height: 1.65; }
+    a { color: var(--green-dark); }
+    header { background: #fff; border-bottom: 1px solid var(--line); }
+    .wrap { width: min(820px, calc(100% - 40px)); margin: 0 auto; }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; letter-spacing: -.5px; font-size: 18px; color: var(--ink); }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: #fff; background: linear-gradient(145deg, #16a36c, #08734d); }
+    .brand span span { color: var(--green); }
+    .back { font-size: 14px; font-weight: 700; text-decoration: none; }
+    main { padding: 44px 0 64px; }
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; letter-spacing: -1.2px; margin: 0 0 8px; }
+    .updated { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+    .summary { background: var(--green-soft); border: 1px solid #ccebd9; border-radius: 16px; padding: 18px 22px; margin-bottom: 34px; }
+    .summary ul { margin: 8px 0 0; padding-left: 20px; }
+    h2 { font-size: 21px; letter-spacing: -.3px; margin: 34px 0 10px; }
+    p, li { font-size: 15.5px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14.5px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { background: #f1f5f9; font-size: 13px; }
+    tr:last-child td { border-bottom: 0; }
+    footer { padding: 26px 0; background: #101827; color: #cbd5e1; font-size: 13px; }
+    footer a { color: #e2e8f0; }
+    @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border-bottom: 0; padding: 6px 12px; } tr { border-bottom: 1px solid var(--line); padding: 6px 0; } td:first-child { font-weight: 800; padding-top: 10px; } td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 600; } td.num[data-label] { text-align: left; } }
+    .formula { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; padding: 14px 18px; font-size: 15.5px; margin: 14px 0; }
+    .num { text-align: right; white-space: nowrap; }
+    tr.total td { font-weight: 800; background: #f8fafc; }
+    .note { color: var(--muted); font-size: 14px; }
+    .cta { background: #101827; color: #fff; border-radius: 18px; padding: 26px; margin: 40px 0 10px; text-align: center; }
+    .cta h2 { margin-top: 0; color: #fff; }
+    .cta p { color: #cbd5e1; }
+    .btn { display: inline-block; background: var(--green); color: #fff; text-decoration: none; font-weight: 800; border-radius: 12px; padding: 13px 22px; }
+    .btn:hover { background: var(--green-dark); }
+    details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0; }
+    summary { font-weight: 800; cursor: pointer; }
+    nav.toc { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; font-size: 14.5px; }
+    nav.toc ol { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Promoção no Mercado Livre: até quanto de desconto sem prejuízo", "dateModified": "2026-12-27", "inLanguage": "pt-BR", "mainEntityOfPage": "https://meucalculolucro.com.br/promocao-desconto-mercado-livre.html", "publisher": {"@type": "Organization", "name": "Meu Cálculo Lucro", "url": "https://meucalculolucro.com.br/"}}
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Até quanto de desconto posso dar no Mercado Livre sem prejuízo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Desconto máximo = 1 − preço mínimo ÷ preço atual. O preço mínimo é custos em reais ÷ (1 − tarifa − imposto). No exemplo com R$ 92 de custos, tarifa de 14% e imposto de 4,92%, o preço mínimo é R$ 113,47; vendendo a R$ 139,23, o desconto máximo é de 18,5%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Por que 10% de desconto corta tanto o lucro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Porque o desconto sai inteiro do lucro, enquanto os custos em reais continuam os mesmos. No exemplo, 10% de desconto tira R$ 13,92 do preço, mas a tarifa e o imposto caem só R$ 2,63; o lucro vai de R$ 20,89 para R$ 9,60."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quanto preciso vender a mais para compensar o desconto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divida o lucro sem desconto pelo lucro com desconto. No exemplo, com 10% de desconto: R$ 20,89 ÷ R$ 9,60 = 2,18. É preciso vender mais que o dobro para ganhar o mesmo no mês."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "A tarifa do Mercado Livre é calculada sobre o preço com desconto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A tarifa de venda é uma porcentagem do valor da venda, então ela acompanha o preço com desconto. Os custos em reais (produto, embalagem, frete que você paga) não mudam. Perto de R$ 79, confira também o custo por unidade e o frete, que mudam com o preço."
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M$</span><span>Meu Cálculo <span>Lucro</span></span></a>
+      <a class="back" href="index.html">← Voltar ao site</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Promoção no Mercado Livre: até quanto de desconto sem prejuízo</h1>
+    <p class="updated">Atualizado em 27/12/2026.</p>
+    <div class="summary"><strong>Resumo</strong>
+      <ul>
+        <li>O desconto sai do seu lucro, mas os custos em reais continuam iguais. Por isso <strong>10% de desconto pode cortar o lucro pela metade</strong>.</li>
+        <li><strong>Desconto máximo sem prejuízo</strong> = 1 − preço mínimo ÷ preço atual.</li>
+        <li>Antes de entrar numa promoção, veja quantas vendas a mais você precisa para ganhar o mesmo no mês.</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="Nesta página"><strong>Nesta página</strong>
+      <ol>
+        <li><a href="#exemplo">Exemplo: o que 10% de desconto faz com o lucro</a></li>
+        <li><a href="#tabela">Tabela: desconto, lucro e margem</a></li>
+        <li><a href="#maximo">O desconto máximo sem prejuízo</a></li>
+        <li><a href="#vendas">Quantas vendas a mais para compensar</a></li>
+        <li><a href="#cuidados">Cuidados nas promoções</a></li>
+        <li><a href="#perguntas">Perguntas frequentes</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="exemplo">1. Exemplo: o que 10% de desconto faz com o lucro</h2>
+    <p>Um produto com R$ 92 de custos em reais (produto, embalagem e frete que você paga), anúncio com tarifa de 14% e imposto de 4,92% (números de exemplo), vendido a R$ 139,23.</p>
+    <table>
+      <thead><tr><th>Item</th><th class="num">Sem desconto</th><th class="num">Com 10% de desconto</th></tr></thead>
+      <tbody>
+        <tr><td>Preço de venda</td><td data-label="Sem desconto" class="num">R$ 139,23</td><td data-label="Com 10% de desconto" class="num">R$ 125,31</td></tr>
+        <tr><td>Tarifa do Mercado Livre (14%)</td><td data-label="Sem desconto" class="num">− R$ 19,49</td><td data-label="Com 10% de desconto" class="num">− R$ 17,54</td></tr>
+        <tr><td>Imposto (4,92%)</td><td data-label="Sem desconto" class="num">− R$ 6,85</td><td data-label="Com 10% de desconto" class="num">− R$ 6,17</td></tr>
+        <tr><td>Custos em reais</td><td data-label="Sem desconto" class="num">− R$ 92,00</td><td data-label="Com 10% de desconto" class="num">− R$ 92,00</td></tr>
+        <tr class="total"><td>Lucro por venda</td><td data-label="Sem desconto" class="num">R$ 20,89</td><td data-label="Com 10% de desconto" class="num">R$ 9,60</td></tr>
+      </tbody>
+    </table>
+    <p>O preço caiu R$ 13,92, mas a tarifa e o imposto caíram só R$ 2,63. O resto saiu do lucro, que caiu <strong>54%</strong>. Veja <a href="como-calcular-lucro-mercado-livre.html">como calcular o lucro passo a passo</a>.</p>
+
+    <h2 id="tabela">2. Tabela: desconto, lucro e margem</h2>
+    <p>Mesmo exemplo, partindo de R$ 139,23:</p>
+    <table>
+      <thead><tr><th>Desconto</th><th class="num">Preço com desconto</th><th class="num">Lucro por venda</th><th class="num">Margem</th></tr></thead>
+      <tbody>
+        <tr><td>Sem desconto</td><td data-label="Preço com desconto" class="num">R$ 139,23</td><td data-label="Lucro por venda" class="num">R$ 20,89</td><td data-label="Margem" class="num">15,00%</td></tr>
+        <tr><td>5%</td><td data-label="Preço com desconto" class="num">R$ 132,27</td><td data-label="Lucro por venda" class="num">R$ 15,24</td><td data-label="Margem" class="num">11,52%</td></tr>
+        <tr><td>10%</td><td data-label="Preço com desconto" class="num">R$ 125,31</td><td data-label="Lucro por venda" class="num">R$ 9,60</td><td data-label="Margem" class="num">7,66%</td></tr>
+        <tr><td>15%</td><td data-label="Preço com desconto" class="num">R$ 118,35</td><td data-label="Lucro por venda" class="num">R$ 3,95</td><td data-label="Margem" class="num">3,34%</td></tr>
+        <tr><td>18,5%</td><td data-label="Preço com desconto" class="num">R$ 113,47</td><td data-label="Lucro por venda" class="num">R$ 0,00</td><td data-label="Margem" class="num">0,00%</td></tr>
+        <tr><td>20%</td><td data-label="Preço com desconto" class="num">R$ 111,38</td><td data-label="Lucro por venda" class="num">− R$ 1,69</td><td data-label="Margem" class="num">prejuízo</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="maximo">3. O desconto máximo sem prejuízo</h2>
+    <p>Primeiro ache o <strong>preço mínimo</strong>, o menor preço que ainda paga todos os custos:</p>
+    <div class="formula"><strong>Preço mínimo</strong> = custos em reais ÷ (1 − tarifa − imposto)<br><strong>Desconto máximo</strong> = 1 − preço mínimo ÷ preço atual</div>
+    <p>No exemplo: 92 ÷ (1 − 0,14 − 0,0492) = <strong>R$ 113,47</strong>. Desconto máximo: 1 − 113,47 ÷ 139,23 = <strong>18,5%</strong>. Acima disso, cada venda dá prejuízo. A fórmula completa está no guia <a href="preco-de-venda-mercado-livre.html">como calcular o preço de venda</a>.</p>
+
+    <h2 id="vendas">4. Quantas vendas a mais para compensar</h2>
+    <div class="formula"><strong>Vendas necessárias</strong> = lucro sem desconto ÷ lucro com desconto</div>
+    <table>
+      <thead><tr><th>Desconto</th><th class="num">Conta</th><th class="num">Vender quantas vezes mais</th></tr></thead>
+      <tbody>
+        <tr><td>5%</td><td data-label="Conta" class="num">20,89 ÷ 15,24</td><td data-label="Vender quantas vezes mais" class="num">1,37 (37% a mais)</td></tr>
+        <tr><td>10%</td><td data-label="Conta" class="num">20,89 ÷ 9,60</td><td data-label="Vender quantas vezes mais" class="num">2,18 (mais que o dobro)</td></tr>
+        <tr><td>15%</td><td data-label="Conta" class="num">20,89 ÷ 3,95</td><td data-label="Vender quantas vezes mais" class="num">5,29 (mais que o quíntuplo)</td></tr>
+      </tbody>
+    </table>
+    <p>Exemplo: quem vende 30 unidades por mês sem desconto lucra R$ 626,70. Com 10% de desconto, precisa vender cerca de 66 unidades para lucrar o mesmo.</p>
+
+    <h2 id="cuidados">5. Cuidados nas promoções</h2>
+    <ul>
+      <li><strong>Faça a conta com o preço final:</strong> some todos os descontos (promoção, cupom, preço riscado) e calcule o lucro com o preço que o comprador paga.</li>
+      <li><strong>Quando o Mercado Livre banca parte do desconto</strong> em alguma campanha, faça a conta só com a parte que sai do seu bolso.</li>
+      <li><strong>Perto de R$ 79:</strong> abaixo de R$ 79 há um custo por unidade, e a partir de R$ 79 o vendedor paga parte do frete. Um desconto que cruza esse valor muda os custos. Veja <a href="taxas-mercado-livre.html">as taxas do Mercado Livre</a>.</li>
+      <li><strong>Defina um piso antes:</strong> com o preço mínimo em mãos, você sabe na hora se uma promoção vale a pena.</li>
+    </ul>
+
+    <div class="cta">
+      <h2>Teste o desconto antes de aplicar</h2>
+      <p>A calculadora consulta a tarifa oficial do Mercado Livre e mostra o preço mínimo de cada produto. No Pro, os cenários testam vários preços de uma vez, inclusive para o catálogo inteiro.</p>
+      <a class="btn" href="https://script.google.com/macros/s/AKfycbwBayeB4qLuxcYnueSxXZAxPHGEBUJaFFpqgzjs0SEUJxZTM9pC7LfemTu-p15ztlQq/exec?acao=app" target="_blank" rel="noopener">Abrir a calculadora grátis ↗</a>
+    </div>
+
+    <h2 id="perguntas">Perguntas frequentes</h2>
+    <details><summary>Até quanto de desconto posso dar no Mercado Livre sem prejuízo?</summary><p>Desconto máximo = 1 − preço mínimo ÷ preço atual. O preço mínimo é custos em reais ÷ (1 − tarifa − imposto). No exemplo com R$ 92 de custos, tarifa de 14% e imposto de 4,92%, o preço mínimo é R$ 113,47; vendendo a R$ 139,23, o desconto máximo é de 18,5%.</p></details>
+    <details><summary>Por que 10% de desconto corta tanto o lucro?</summary><p>Porque o desconto sai inteiro do lucro, enquanto os custos em reais continuam os mesmos. No exemplo, 10% de desconto tira R$ 13,92 do preço, mas a tarifa e o imposto caem só R$ 2,63; o lucro vai de R$ 20,89 para R$ 9,60.</p></details>
+    <details><summary>Quanto preciso vender a mais para compensar o desconto?</summary><p>Divida o lucro sem desconto pelo lucro com desconto. No exemplo, com 10% de desconto: R$ 20,89 ÷ R$ 9,60 = 2,18. É preciso vender mais que o dobro para ganhar o mesmo no mês.</p></details>
+    <details><summary>A tarifa do Mercado Livre é calculada sobre o preço com desconto?</summary><p>A tarifa de venda é uma porcentagem do valor da venda, então ela acompanha o preço com desconto. Os custos em reais (produto, embalagem, frete que você paga) não mudam. Perto de R$ 79, confira também o custo por unidade e o frete, que mudam com o preço.</p></details>
+
+    <h2>Leia também</h2>
+    <ul>
+      <li><a href="preco-de-venda-mercado-livre.html">Como calcular o preço de venda no Mercado Livre (fórmula e exemplo)</a></li>
+      <li><a href="markup-margem-mercado-livre.html">Markup ou margem: qual a diferença no Mercado Livre</a></li>
+      <li><a href="como-calcular-lucro-mercado-livre.html">Como calcular o lucro no Mercado Livre (passo a passo)</a></li>
+      <li><a href="taxas-mercado-livre.html">Taxas do Mercado Livre: Clássico, Premium e custos de envio</a></li>
+    </ul>
+  </main>
+  <footer>
+    <div class="wrap">Meu Cálculo Lucro é uma ferramenta independente e não é afiliada, patrocinada ou endossada pelo Mercado Livre, pela Shopee ou pela Amazon. · <a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="index.html#contato">Contato</a> · <a href="index.html">Voltar ao site</a><br>Siga: <a href="https://www.instagram.com/meucalculolucro/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61597719818999" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@meucalculolucro" target="_blank" rel="noopener">YouTube</a></div>
+  </footer>
+</body>
+</html>

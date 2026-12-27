@@ -43,7 +43,7 @@
     tr:last-child td { border-bottom: 0; }
     footer { padding: 26px 0; background: #101827; color: #cbd5e1; font-size: 13px; }
     footer a { color: #e2e8f0; }
-    @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border-bottom: 0; padding: 6px 12px; } tr { border-bottom: 1px solid var(--line); padding: 6px 0; } td:first-child { font-weight: 800; padding-top: 10px; } }
+    @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border-bottom: 0; padding: 6px 12px; } tr { border-bottom: 1px solid var(--line); padding: 6px 0; } td:first-child { font-weight: 800; padding-top: 10px; } td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 600; } td.num[data-label] { text-align: left; } }
     .formula { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; padding: 14px 18px; font-size: 15.5px; margin: 14px 0; }
     .num { text-align: right; white-space: nowrap; }
     tr.total td { font-weight: 800; background: #f8fafc; }
@@ -144,11 +144,11 @@
     <table>
       <thead><tr><th>Item</th><th class="num">Valor</th></tr></thead>
       <tbody>
-        <tr><td>Preço de venda</td><td class="num">R$ 138,00</td></tr>
-        <tr><td>Tarifa do Mercado Livre (14%)</td><td class="num">− R$ 19,32</td></tr>
-        <tr><td>Imposto (4,92%)</td><td class="num">− R$ 6,79</td></tr>
-        <tr><td>Custos em reais</td><td class="num">− R$ 92,00</td></tr>
-        <tr class="total"><td>Lucro por venda</td><td class="num">R$ 19,89</td></tr>
+        <tr><td>Preço de venda</td><td data-label="Valor" class="num">R$ 138,00</td></tr>
+        <tr><td>Tarifa do Mercado Livre (14%)</td><td data-label="Valor" class="num">− R$ 19,32</td></tr>
+        <tr><td>Imposto (4,92%)</td><td data-label="Valor" class="num">− R$ 6,79</td></tr>
+        <tr><td>Custos em reais</td><td data-label="Valor" class="num">− R$ 92,00</td></tr>
+        <tr class="total"><td>Lucro por venda</td><td data-label="Valor" class="num">R$ 19,89</td></tr>
       </tbody>
     </table>
     <p>Margem: R$ 19,89 ÷ R$ 138,00 = <strong>14,41%</strong>. O markup foi de 50%, mas de cada R$ 100 vendidos sobram só R$ 14,41.</p>
@@ -158,10 +158,10 @@
     <table>
       <thead><tr><th>Markup sobre o custo</th><th class="num">Preço de venda</th><th class="num">Lucro por venda</th><th class="num">Margem real</th></tr></thead>
       <tbody>
-        <tr><td>30% (× 1,3)</td><td class="num">R$ 119,60</td><td class="num">R$ 4,97</td><td class="num">4,16%</td></tr>
-        <tr><td>50% (× 1,5)</td><td class="num">R$ 138,00</td><td class="num">R$ 19,89</td><td class="num">14,41%</td></tr>
-        <tr><td>80% (× 1,8)</td><td class="num">R$ 165,60</td><td class="num">R$ 42,27</td><td class="num">25,52%</td></tr>
-        <tr><td>100% (× 2,0)</td><td class="num">R$ 184,00</td><td class="num">R$ 57,19</td><td class="num">31,08%</td></tr>
+        <tr><td>30% (× 1,3)</td><td data-label="Preço de venda" class="num">R$ 119,60</td><td data-label="Lucro por venda" class="num">R$ 4,97</td><td data-label="Margem real" class="num">4,16%</td></tr>
+        <tr><td>50% (× 1,5)</td><td data-label="Preço de venda" class="num">R$ 138,00</td><td data-label="Lucro por venda" class="num">R$ 19,89</td><td data-label="Margem real" class="num">14,41%</td></tr>
+        <tr><td>80% (× 1,8)</td><td data-label="Preço de venda" class="num">R$ 165,60</td><td data-label="Lucro por venda" class="num">R$ 42,27</td><td data-label="Margem real" class="num">25,52%</td></tr>
+        <tr><td>100% (× 2,0)</td><td data-label="Preço de venda" class="num">R$ 184,00</td><td data-label="Lucro por venda" class="num">R$ 57,19</td><td data-label="Margem real" class="num">31,08%</td></tr>
       </tbody>
     </table>
     <p class="note">Até dobrando o custo, a margem fica perto de 31%, e não de 100%. Com outra tarifa ou outro imposto, os números mudam: refaça a conta com os percentuais do seu anúncio.</p>
@@ -172,11 +172,11 @@
     <table>
       <thead><tr><th>Margem desejada</th><th class="num">Markup</th><th class="num">Preço com R$ 92 de custos</th></tr></thead>
       <tbody>
-        <tr><td>0% (preço mínimo)</td><td class="num">1,233</td><td class="num">R$ 113,47</td></tr>
-        <tr><td>10%</td><td class="num">1,407</td><td class="num">R$ 129,43</td></tr>
-        <tr><td>15%</td><td class="num">1,513</td><td class="num">R$ 139,23</td></tr>
-        <tr><td>20%</td><td class="num">1,637</td><td class="num">R$ 150,62</td></tr>
-        <tr><td>25%</td><td class="num">1,783</td><td class="num">R$ 164,05</td></tr>
+        <tr><td>0% (preço mínimo)</td><td data-label="Markup" class="num">1,233</td><td data-label="Preço com R$ 92 de custos" class="num">R$ 113,47</td></tr>
+        <tr><td>10%</td><td data-label="Markup" class="num">1,407</td><td data-label="Preço com R$ 92 de custos" class="num">R$ 129,43</td></tr>
+        <tr><td>15%</td><td data-label="Markup" class="num">1,513</td><td data-label="Preço com R$ 92 de custos" class="num">R$ 139,23</td></tr>
+        <tr><td>20%</td><td data-label="Markup" class="num">1,637</td><td data-label="Preço com R$ 92 de custos" class="num">R$ 150,62</td></tr>
+        <tr><td>25%</td><td data-label="Markup" class="num">1,783</td><td data-label="Preço com R$ 92 de custos" class="num">R$ 164,05</td></tr>
       </tbody>
     </table>
     <p>A primeira linha é o <strong>markup mínimo</strong>: abaixo de 1,233 (23,3% em cima do custo, neste exemplo), cada venda dá prejuízo. A conta completa do preço está no guia <a href="preco-de-venda-mercado-livre.html">como calcular o preço de venda</a>.</p>
@@ -203,6 +203,7 @@
       <li><a href="como-calcular-lucro-mercado-livre.html">Como calcular o lucro no Mercado Livre (passo a passo)</a></li>
       <li><a href="taxas-mercado-livre.html">Taxas do Mercado Livre: Clássico, Premium e custos de envio</a></li>
       <li><a href="simples-nacional-mercado-livre.html">Simples Nacional para vendedor do Mercado Livre: alíquota efetiva</a></li>
+      <li><a href="promocao-desconto-mercado-livre.html">Promoção no Mercado Livre: até quanto de desconto sem prejuízo</a></li>
     </ul>
   </main>
   <footer>
