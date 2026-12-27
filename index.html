@@ -99,6 +99,14 @@
     .step-number { display: grid; place-items: center; width: 38px; height: 38px; color: var(--green-dark); background: var(--green-soft); border: 1px solid #ccebd9; font-weight: 900; border-radius: 12px; margin-bottom: 15px; }
     .step h3 { margin: 0 0 8px; font-size: 18px; }
     .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .telas-grid { display: grid; grid-template-columns: 0.75fr 1.6fr; gap: 22px; align-items: start; }
+    .telas-col { display: grid; gap: 22px; }
+    .tela { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 4px 14px rgba(16,24,39,.04); }
+    .tela a { display: block; cursor: zoom-in; }
+    .tela img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+    .tela figcaption { color: var(--muted); font-size: 13.5px; margin: 10px 4px 2px; }
+    .tela figcaption strong { color: var(--ink, #101827); }
+    .telas-note { text-align: center; color: var(--muted); font-size: 12.5px; margin: 18px 0 0; }
     .marketbox { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px; padding: 28px 32px; background: #102034; color: #fff; border-radius: 22px; }
     .marketbox h2 { font-size: 28px; margin-bottom: 9px; }
     .marketbox p { color: #cbd5e1; margin: 0; max-width: 700px; font-size: 14px; }
@@ -159,6 +167,8 @@
       .preview { max-width: 610px; width: 100%; margin: 0 auto; transform: none; }
       .trustrow { grid-template-columns: 1fr; gap: 13px; }
       .cards, .steps, .guias .cards { grid-template-columns: 1fr; }
+      .telas-grid { grid-template-columns: 1fr; }
+      .tela-resultado { max-width: 480px; margin: 0 auto; }
       .transparency-grid { grid-template-columns: 1fr; }
       .marketbox, .probox, .plans { grid-template-columns: 1fr; }
       .marketbox .btn { justify-self: start; }
@@ -280,6 +290,24 @@
           <article class="step"><div class="step-number">2</div><h3>Tarifas consultadas</h3><p>A comissão e a tarifa fixa oficiais são consultadas no Mercado Livre. Se a consulta não for possível, o resultado aparece marcado como estimativa.</p></article>
           <article class="step"><div class="step-number">3</div><h3>Decida o preço</h3><p>Veja lucro, margem, preço mínimo e preço-meta, e teste cenários antes de mudar o preço do anúncio.</p></article>
         </div>
+      </div>
+    </section>
+
+    <section id="telas">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Por dentro da calculadora</div>
+          <h2>Veja como aparece na tela</h2>
+          <p>Telas reais da calculadora, com produtos de exemplo. Toque numa imagem para ampliar.</p>
+        </div>
+        <div class="telas-grid">
+          <figure class="tela tela-resultado"><a href="img/resultado-calculo.png" target="_blank" rel="noopener" title="Abrir a imagem em tamanho grande"><img src="img/resultado-calculo.png" width="471" height="618" loading="lazy" alt="Resultado de um cálculo: lucro de R$ 20,89 por venda, margem de 15%, ROI e preço mínimo sem prejuízo"></a><figcaption><strong>Resultado do cálculo.</strong> Lucro por venda, margem, ROI e o preço mínimo para não ter prejuízo.</figcaption></figure>
+          <div class="telas-col">
+            <figure class="tela"><a href="img/painel.png" target="_blank" rel="noopener" title="Abrir a imagem em tamanho grande"><img src="img/painel.png" width="994" height="409" loading="lazy" alt="Dashboard do vendedor com produtos cadastrados, faturamento e lucro projetados, margem média e os produtos com maior lucro"></a><figcaption><strong>Dashboard do vendedor.</strong> O catálogo inteiro num só lugar: lucro por venda, margem e os produtos que mais contribuem.</figcaption></figure>
+            <figure class="tela"><a href="img/dashboard-avancado.png" target="_blank" rel="noopener" title="Abrir a imagem em tamanho grande"><img src="img/dashboard-avancado.png" width="994" height="396" loading="lazy" alt="Dashboard avançado com faturamento estimado, ticket médio e participação de cada produto"></a><figcaption><strong>Dashboard avançado.</strong> Faturamento estimado, ticket médio e quais produtos pesam mais no resultado.</figcaption></figure>
+          </div>
+        </div>
+        <p class="telas-note">Imagens da conta de teste. Os números mudam conforme os custos e as tarifas de cada produto.</p>
       </div>
     </section>
 
