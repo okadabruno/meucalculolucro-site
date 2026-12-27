@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Markup e margem não são a mesma coisa. Veja a diferença com exemplo em números no Mercado Livre, como converter a margem desejada em markup, o markup mínimo sem prejuízo e o ROI.">
+  <meta name="theme-color" content="#101827">
+  <link rel="canonical" href="https://meucalculolucro.com.br/markup-margem-mercado-livre.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Markup ou margem: qual a diferença no Mercado Livre">
+  <meta property="og:description" content="Por que 50% em cima do custo não é 50% de margem, com exemplo em números.">
+  <meta property="og:url" content="https://meucalculolucro.com.br/markup-margem-mercado-livre.html">
+  <title>Markup ou margem: qual a diferença? (exemplo no Mercado Livre) | Meu Cálculo Lucro</title>
+  <style>
+    :root { --ink: #101827; --muted: #526174; --line: #e2e8f0; --green: #13845b; --green-dark: #08734d; --green-soft: #eaf8f1; --bg: #f6f8fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; line-height: 1.65; }
+    a { color: var(--green-dark); }
+    header { background: #fff; border-bottom: 1px solid var(--line); }
+    .wrap { width: min(820px, calc(100% - 40px)); margin: 0 auto; }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; letter-spacing: -.5px; font-size: 18px; color: var(--ink); }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: #fff; background: linear-gradient(145deg, #16a36c, #08734d); }
+    .brand span span { color: var(--green); }
+    .back { font-size: 14px; font-weight: 700; text-decoration: none; }
+    main { padding: 44px 0 64px; }
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; letter-spacing: -1.2px; margin: 0 0 8px; }
+    .updated { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+    .summary { background: var(--green-soft); border: 1px solid #ccebd9; border-radius: 16px; padding: 18px 22px; margin-bottom: 34px; }
+    .summary ul { margin: 8px 0 0; padding-left: 20px; }
+    h2 { font-size: 21px; letter-spacing: -.3px; margin: 34px 0 10px; }
+    p, li { font-size: 15.5px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14.5px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { background: #f1f5f9; font-size: 13px; }
+    tr:last-child td { border-bottom: 0; }
+    footer { padding: 26px 0; background: #101827; color: #cbd5e1; font-size: 13px; }
+    footer a { color: #e2e8f0; }
+    @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border-bottom: 0; padding: 6px 12px; } tr { border-bottom: 1px solid var(--line); padding: 6px 0; } td:first-child { font-weight: 800; padding-top: 10px; } }
+    .formula { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; padding: 14px 18px; font-size: 15.5px; margin: 14px 0; }
+    .num { text-align: right; white-space: nowrap; }
+    tr.total td { font-weight: 800; background: #f8fafc; }
+    .note { color: var(--muted); font-size: 14px; }
+    .cta { background: #101827; color: #fff; border-radius: 18px; padding: 26px; margin: 40px 0 10px; text-align: center; }
+    .cta h2 { margin-top: 0; color: #fff; }
+    .cta p { color: #cbd5e1; }
+    .btn { display: inline-block; background: var(--green); color: #fff; text-decoration: none; font-weight: 800; border-radius: 12px; padding: 13px 22px; }
+    .btn:hover { background: var(--green-dark); }
+    details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0; }
+    summary { font-weight: 800; cursor: pointer; }
+    nav.toc { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; font-size: 14.5px; }
+    nav.toc ol { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Markup ou margem: qual a diferença no Mercado Livre", "dateModified": "2026-12-27", "inLanguage": "pt-BR", "mainEntityOfPage": "https://meucalculolucro.com.br/markup-margem-mercado-livre.html", "publisher": {"@type": "Organization", "name": "Meu Cálculo Lucro", "url": "https://meucalculolucro.com.br/"}}
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Qual a diferença entre markup e margem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O markup é quanto você multiplica o custo para chegar ao preço. A margem é quanto do preço de venda sobra como lucro, depois de tarifa e imposto. Um markup de 50% sobre o custo não dá 50% de margem: no exemplo com tarifa de 14% e imposto de 4,92%, dá 14,41%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Como transformar a margem que eu quero em markup?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Markup = 1 ÷ (1 − tarifa − imposto − margem desejada), com os custos em reais. Para 15% de margem com tarifa de 14% e imposto de 4,92%: 1 ÷ 0,6608 = 1,513. Custo de R$ 92 × 1,513 = R$ 139,23."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Qual o markup mínimo para não ter prejuízo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "É 1 ÷ (1 − tarifa − imposto). Com tarifa de 14% e imposto de 4,92%, dá 1,233: o preço precisa ser pelo menos 23,3% acima dos custos em reais. Abaixo disso, cada venda dá prejuízo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O que é ROI e como ele se compara à margem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O ROI é o lucro dividido pelo custo do produto: mostra quanto volta de cada real investido em estoque. A margem é o lucro dividido pelo preço de venda. Com R$ 20,89 de lucro, R$ 139,23 de preço e R$ 92 de custo, a margem é 15% e o ROI é 22,7%."
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M$</span><span>Meu Cálculo <span>Lucro</span></span></a>
+      <a class="back" href="index.html">← Voltar ao site</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Markup ou margem: qual a diferença no Mercado Livre</h1>
+    <p class="updated">Atualizado em 27/12/2026.</p>
+    <div class="summary"><strong>Resumo</strong>
+      <ul>
+        <li><strong>Markup</strong> é quanto você multiplica o custo. <strong>Margem</strong> é quanto do preço de venda sobra como lucro.</li>
+        <li>No Mercado Livre, a tarifa e o imposto saem do preço. Por isso <strong>50% em cima do custo não dá 50% de margem</strong>: no exemplo abaixo, dá 14,41%.</li>
+        <li>Para acertar, escolha a margem que você quer e converta em markup com a fórmula da divisão.</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="Nesta página"><strong>Nesta página</strong>
+      <ol>
+        <li><a href="#definicoes">O que é markup e o que é margem</a></li>
+        <li><a href="#exemplo">Exemplo: markup de 50%</a></li>
+        <li><a href="#tabela">Tabela de markup e margem real</a></li>
+        <li><a href="#converter">Como converter a margem em markup</a></li>
+        <li><a href="#roi">E o ROI?</a></li>
+        <li><a href="#perguntas">Perguntas frequentes</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="definicoes">1. O que é markup e o que é margem</h2>
+    <div class="formula"><strong>Markup</strong> = preço de venda ÷ custos em reais<br><strong>Margem</strong> = lucro por venda ÷ preço de venda</div>
+    <ul>
+      <li><strong>Custos em reais:</strong> custo do produto, embalagem, frete que você paga e custo por unidade do Mercado Livre, quando houver.</li>
+      <li><strong>Lucro por venda:</strong> o preço menos a tarifa de venda, o imposto e os custos em reais. Veja <a href="como-calcular-lucro-mercado-livre.html">como calcular o lucro passo a passo</a>.</li>
+    </ul>
+    <p>O markup olha para o custo; a margem olha para o preço. Como a tarifa e o imposto são porcentagens do preço, o markup sempre “parece” maior do que o lucro que realmente sobra.</p>
+
+    <h2 id="exemplo">2. Exemplo: markup de 50%</h2>
+    <p>Um produto com R$ 92 de custos em reais, anúncio com tarifa de 14% e imposto de 4,92% (números de exemplo). O vendedor põe 50% em cima do custo: R$ 92 × 1,5 = <strong>R$ 138,00</strong>.</p>
+    <table>
+      <thead><tr><th>Item</th><th class="num">Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Preço de venda</td><td class="num">R$ 138,00</td></tr>
+        <tr><td>Tarifa do Mercado Livre (14%)</td><td class="num">− R$ 19,32</td></tr>
+        <tr><td>Imposto (4,92%)</td><td class="num">− R$ 6,79</td></tr>
+        <tr><td>Custos em reais</td><td class="num">− R$ 92,00</td></tr>
+        <tr class="total"><td>Lucro por venda</td><td class="num">R$ 19,89</td></tr>
+      </tbody>
+    </table>
+    <p>Margem: R$ 19,89 ÷ R$ 138,00 = <strong>14,41%</strong>. O markup foi de 50%, mas de cada R$ 100 vendidos sobram só R$ 14,41.</p>
+
+    <h2 id="tabela">3. Tabela de markup e margem real</h2>
+    <p>Mesmo exemplo: R$ 92 de custos em reais, tarifa de 14% e imposto de 4,92%.</p>
+    <table>
+      <thead><tr><th>Markup sobre o custo</th><th class="num">Preço de venda</th><th class="num">Lucro por venda</th><th class="num">Margem real</th></tr></thead>
+      <tbody>
+        <tr><td>30% (× 1,3)</td><td class="num">R$ 119,60</td><td class="num">R$ 4,97</td><td class="num">4,16%</td></tr>
+        <tr><td>50% (× 1,5)</td><td class="num">R$ 138,00</td><td class="num">R$ 19,89</td><td class="num">14,41%</td></tr>
+        <tr><td>80% (× 1,8)</td><td class="num">R$ 165,60</td><td class="num">R$ 42,27</td><td class="num">25,52%</td></tr>
+        <tr><td>100% (× 2,0)</td><td class="num">R$ 184,00</td><td class="num">R$ 57,19</td><td class="num">31,08%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Até dobrando o custo, a margem fica perto de 31%, e não de 100%. Com outra tarifa ou outro imposto, os números mudam: refaça a conta com os percentuais do seu anúncio.</p>
+
+    <h2 id="converter">4. Como converter a margem em markup</h2>
+    <p>O caminho mais seguro é o inverso: decida a margem que você quer e calcule o markup que chega nela.</p>
+    <div class="formula"><strong>Markup</strong> = 1 ÷ (1 − tarifa − imposto − margem desejada)</div>
+    <table>
+      <thead><tr><th>Margem desejada</th><th class="num">Markup</th><th class="num">Preço com R$ 92 de custos</th></tr></thead>
+      <tbody>
+        <tr><td>0% (preço mínimo)</td><td class="num">1,233</td><td class="num">R$ 113,47</td></tr>
+        <tr><td>10%</td><td class="num">1,407</td><td class="num">R$ 129,43</td></tr>
+        <tr><td>15%</td><td class="num">1,513</td><td class="num">R$ 139,23</td></tr>
+        <tr><td>20%</td><td class="num">1,637</td><td class="num">R$ 150,62</td></tr>
+        <tr><td>25%</td><td class="num">1,783</td><td class="num">R$ 164,05</td></tr>
+      </tbody>
+    </table>
+    <p>A primeira linha é o <strong>markup mínimo</strong>: abaixo de 1,233 (23,3% em cima do custo, neste exemplo), cada venda dá prejuízo. A conta completa do preço está no guia <a href="preco-de-venda-mercado-livre.html">como calcular o preço de venda</a>.</p>
+
+    <h2 id="roi">5. E o ROI?</h2>
+    <div class="formula"><strong>ROI</strong> = lucro por venda ÷ custo do produto</div>
+    <p>O ROI mostra quanto volta de cada real investido. Com o preço de R$ 139,23: lucro de R$ 20,89, margem de 15% (sobre o preço) e ROI de 22,7% (sobre os R$ 92 de custo). Os três números são úteis, mas para decidir o preço no Mercado Livre o ponto de partida é a margem, porque a tarifa e o imposto saem do preço.</p>
+
+    <div class="cta">
+      <h2>Veja a margem real de cada produto</h2>
+      <p>A calculadora consulta a tarifa oficial do Mercado Livre e mostra lucro, margem, ROI e o preço mínimo, sem você precisar fazer a conta de markup.</p>
+      <a class="btn" href="https://script.google.com/macros/s/AKfycbwBayeB4qLuxcYnueSxXZAxPHGEBUJaFFpqgzjs0SEUJxZTM9pC7LfemTu-p15ztlQq/exec?acao=app" target="_blank" rel="noopener">Abrir a calculadora grátis ↗</a>
+    </div>
+
+    <h2 id="perguntas">Perguntas frequentes</h2>
+    <details><summary>Qual a diferença entre markup e margem?</summary><p>O markup é quanto você multiplica o custo para chegar ao preço. A margem é quanto do preço de venda sobra como lucro, depois de tarifa e imposto. Um markup de 50% sobre o custo não dá 50% de margem: no exemplo com tarifa de 14% e imposto de 4,92%, dá 14,41%.</p></details>
+    <details><summary>Como transformar a margem que eu quero em markup?</summary><p>Markup = 1 ÷ (1 − tarifa − imposto − margem desejada), com os custos em reais. Para 15% de margem com tarifa de 14% e imposto de 4,92%: 1 ÷ 0,6608 = 1,513. Custo de R$ 92 × 1,513 = R$ 139,23.</p></details>
+    <details><summary>Qual o markup mínimo para não ter prejuízo?</summary><p>É 1 ÷ (1 − tarifa − imposto). Com tarifa de 14% e imposto de 4,92%, dá 1,233: o preço precisa ser pelo menos 23,3% acima dos custos em reais. Abaixo disso, cada venda dá prejuízo.</p></details>
+    <details><summary>O que é ROI e como ele se compara à margem?</summary><p>O ROI é o lucro dividido pelo custo do produto: mostra quanto volta de cada real investido em estoque. A margem é o lucro dividido pelo preço de venda. Com R$ 20,89 de lucro, R$ 139,23 de preço e R$ 92 de custo, a margem é 15% e o ROI é 22,7%.</p></details>
+
+    <h2>Leia também</h2>
+    <ul>
+      <li><a href="preco-de-venda-mercado-livre.html">Como calcular o preço de venda no Mercado Livre (fórmula e exemplo)</a></li>
+      <li><a href="como-calcular-lucro-mercado-livre.html">Como calcular o lucro no Mercado Livre (passo a passo)</a></li>
+      <li><a href="taxas-mercado-livre.html">Taxas do Mercado Livre: Clássico, Premium e custos de envio</a></li>
+      <li><a href="simples-nacional-mercado-livre.html">Simples Nacional para vendedor do Mercado Livre: alíquota efetiva</a></li>
+    </ul>
+  </main>
+  <footer>
+    <div class="wrap">Meu Cálculo Lucro é uma ferramenta independente e não é afiliada, patrocinada ou endossada pelo Mercado Livre, pela Shopee ou pela Amazon. · <a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="index.html#contato">Contato</a> · <a href="index.html">Voltar ao site</a><br>Siga: <a href="https://www.instagram.com/meucalculolucro/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61597719818999" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@meucalculolucro" target="_blank" rel="noopener">YouTube</a></div>
+  </footer>
+</body>
+</html>
