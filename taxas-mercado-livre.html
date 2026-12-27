@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Quanto o Mercado Livre cobra por venda: tarifa do Clássico (10% a 14%) e do Premium (15% a 19%), custos de envio, produtos abaixo de R$ 79 e como conferir a tarifa exata da sua categoria.">
+  <meta name="description" content="Quanto o Mercado Livre cobra por venda: tarifa do Clássico (10% a 14%) e do Premium (15% a 19%), tabela do custo de envio por peso, o degrau dos R$ 79 e como conferir a tarifa exata da sua categoria.">
   <meta name="theme-color" content="#101827">
   <link rel="canonical" href="https://meucalculolucro.com.br/taxas-mercado-livre.html">
   <meta property="og:type" content="article">
@@ -43,9 +43,10 @@
     tr:last-child td { border-bottom: 0; }
     footer { padding: 26px 0; background: #101827; color: #cbd5e1; font-size: 13px; }
     footer a { color: #e2e8f0; }
-    @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border-bottom: 0; padding: 6px 12px; } tr { border-bottom: 1px solid var(--line); padding: 6px 0; } td:first-child { font-weight: 800; padding-top: 10px; } }
+    @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border-bottom: 0; padding: 6px 12px; } tr { border-bottom: 1px solid var(--line); padding: 6px 0; } td:first-child { font-weight: 800; padding-top: 10px; } td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 600; } td.num[data-label] { text-align: left; } }
     .formula { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; padding: 14px 18px; font-size: 15.5px; margin: 14px 0; }
     .num { text-align: right; white-space: nowrap; }
+    table.frete { font-size: 13.5px; } table.frete th, table.frete td { padding: 8px 9px; } table.frete td:first-child { white-space: nowrap; }
     tr.total td { font-weight: 800; background: #f8fafc; }
     .note { color: var(--muted); font-size: 14px; }
     .cta { background: #101827; color: #fff; border-radius: 18px; padding: 26px; margin: 40px 0 10px; text-align: center; }
@@ -59,7 +60,7 @@
     nav.toc ol { margin: 6px 0 0; padding-left: 20px; }
   </style>
   <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Taxas do Mercado Livre: quanto você paga em cada venda", "dateModified": "2026-12-22", "inLanguage": "pt-BR", "mainEntityOfPage": "https://meucalculolucro.com.br/taxas-mercado-livre.html", "publisher": {"@type": "Organization", "name": "Meu Cálculo Lucro", "url": "https://meucalculolucro.com.br/"}}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Taxas do Mercado Livre: quanto você paga em cada venda", "dateModified": "2026-12-27", "inLanguage": "pt-BR", "mainEntityOfPage": "https://meucalculolucro.com.br/taxas-mercado-livre.html", "publisher": {"@type": "Organization", "name": "Meu Cálculo Lucro", "url": "https://meucalculolucro.com.br/"}}
   </script>
   <script type="application/ld+json">
 {
@@ -71,7 +72,7 @@
    "name": "Quanto o Mercado Livre cobra por venda?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Pela página de ajuda do Mercado Livre, a tarifa de venda vai de 10% a 14% do preço no anúncio Clássico e de 15% a 19% no Premium, conforme a categoria. Também há custos de envio, que dependem do preço, do peso e da forma de envio."
+    "text": "Pela página de ajuda do Mercado Livre, a tarifa de venda vai de 10% a 14% do preço no anúncio Clássico e de 15% a 19% no Premium, conforme a categoria. O vendedor também paga um custo de envio em toda venda: de R$ 5,65 a R$ 14,45 nos produtos abaixo de R$ 79 e a partir de R$ 12,95 acima disso, conforme o preço e o peso (valores para reputação verde ou sem reputação)."
    }
   },
   {
@@ -87,7 +88,15 @@
    "name": "Existe tarifa fixa abaixo de R$ 79?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Há um custo por unidade vendida nos produtos abaixo de R$ 79. Em março de 2026, o Mercado Livre mudou essa regra, e em algumas formas de envio ela passou a depender do peso. Consulte o valor atual da sua forma de envio antes de definir o preço."
+    "text": "Pela página de ajuda atual, abaixo de R$ 79 o vendedor paga um custo de envio por venda, conforme o preço e o peso: de R$ 5,65 a R$ 8,75 nos produtos abaixo de R$ 19 (no máximo metade do preço) e de R$ 6,85 a R$ 14,45 entre R$ 19 e R$ 78,99. Ele é cobrado mesmo quando o comprador paga o frete. Valores para reputação verde ou sem reputação."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quem paga o frete grátis no Mercado Livre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A partir de R$ 79, o vendedor oferece frete grátis rápido e paga o custo de envio, que começa em R$ 12,95 (pacote de até 0,3 kg, de R$ 79 a R$ 99,99) e sobe com o preço e o peso. De R$ 19 a R$ 78,99, o Mercado Livre oferece frete grátis padrão, e o vendedor paga um custo menor."
    }
   },
   {
@@ -95,7 +104,7 @@
    "name": "Anunciar no Mercado Livre é grátis?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Sim, criar o anúncio é grátis. A tarifa é cobrada quando você vende. Há também uma opção de anúncio grátis, com pouca exposição e limite de vendas."
+    "text": "Sim, criar o anúncio é grátis. A tarifa é cobrada quando você vende. Há também o anúncio grátis: dura 60 dias, tem pouca exposição, não oferece parcelamento e permite até 5 vendas por ano para produtos novos (20 para usados)."
    }
   }
  ]
@@ -111,20 +120,22 @@
   </header>
   <main class="wrap">
     <h1>Taxas do Mercado Livre: quanto você paga em cada venda</h1>
-    <p class="updated">Atualizado em 22/12/2026. As porcentagens vêm da página de ajuda do Mercado Livre; confira sempre a sua categoria.</p>
+    <p class="updated">Atualizado em 27/12/2026. Os valores vêm das páginas de ajuda do Mercado Livre (“Quanto custa vender um produto?” e “Custos dos Envios no Mercado Livre”); confira sempre a sua categoria.</p>
     <div class="summary"><strong>Resumo</strong>
       <ul>
         <li>Criar anúncio é grátis. Você paga uma <strong>tarifa de venda</strong> quando vende.</li>
         <li>Pelo Mercado Livre, a tarifa vai de <strong>10% a 14% no Clássico</strong> e de <strong>15% a 19% no Premium</strong>, conforme a categoria.</li>
         <li>O Premium oferece <strong>parcelamento sem juros</strong> ao comprador; o Clássico, não.</li>
-        <li>Além da porcentagem, entram os <strong>custos de envio</strong>, que dependem do preço, do peso e da forma de envio. Nos produtos baratos, eles pesam muito.</li>
+        <li>Além da porcentagem, o vendedor paga um <strong>custo de envio</strong> em toda venda: de R$ 5,65 a R$ 14,45 abaixo de R$ 79 e a partir de R$ 12,95 acima disso, conforme o preço e o peso.</li>
+        <li>Em <strong>R$ 79</strong> o custo de envio dá um salto: um preço um pouco acima pode render menos que um pouco abaixo.</li>
       </ul>
     </div>
 
     <nav class="toc" aria-label="Nesta página"><strong>Nesta página</strong>
       <ol>
         <li><a href="#tarifa">Tarifa de venda: Clássico e Premium</a></li>
-        <li><a href="#envio">Custos de envio e produtos abaixo de R$ 79</a></li>
+        <li><a href="#envio">Custo de envio: quanto o vendedor paga de frete</a></li>
+        <li><a href="#degrau">O degrau dos R$ 79</a></li>
         <li><a href="#exemplo">Exemplo: Clássico ou Premium?</a></li>
         <li><a href="#conferir">Como conferir a tarifa exata</a></li>
         <li><a href="#perguntas">Perguntas frequentes</a></li>
@@ -147,28 +158,72 @@
     </ul>
     <p>A porcentagem incide sobre o preço de venda. Num produto de R$ 150 com tarifa de 13%, são R$ 19,50 por venda.</p>
 
-    <h2 id="envio">2. Custos de envio e produtos abaixo de R$ 79</h2>
-    <p>A tarifa de venda não é o único custo. O Mercado Livre também cobra pelo envio, e a regra muda conforme o preço do produto:</p>
+    <h2 id="envio">2. Custo de envio: quanto o vendedor paga de frete</h2>
+    <p>A tarifa de venda não é o único custo. Segundo a página de ajuda “Custos dos Envios no Mercado Livre”, o vendedor paga um <strong>custo de envio em todas as vendas</strong> pelo Mercado Envios (Full, Coleta e Agências), <strong>mesmo quando o comprador paga o frete</strong>. O valor depende do peso e das medidas do pacote e do preço do produto:</p>
     <ul>
-      <li><strong>Produtos a partir de R$ 79:</strong> o comprador recebe frete grátis, e o vendedor paga parte desse frete. O valor depende do peso e das medidas do pacote, da sua reputação e da forma de envio.</li>
-      <li><strong>Produtos abaixo de R$ 79:</strong> há um custo por unidade vendida. Em março de 2026, o Mercado Livre mudou essa cobrança: em algumas formas de envio ela passou a depender também do peso. Por isso, tabelas antigas, com um valor fixo único, já não servem.</li>
+      <li><strong>Abaixo de R$ 19:</strong> de R$ 5,65 a R$ 8,75 por venda, e nunca mais que a metade do preço do produto.</li>
+      <li><strong>De R$ 19 a R$ 78,99:</strong> o Mercado Livre oferece frete grátis padrão ao comprador, e você paga de R$ 6,85 a R$ 14,45, conforme o preço e o peso.</li>
+      <li><strong>A partir de R$ 79:</strong> você oferece frete grátis rápido e paga bem mais: a partir de R$ 12,95, valor que sobe com o preço e o peso.</li>
+      <li><strong>Frete grátis rápido abaixo de R$ 79</strong> é opcional. Quem oferece paga o mesmo valor da faixa de R$ 79 a R$ 99,99.</li>
+      <li><strong>Kits</strong> pagam um único custo de envio por kit vendido.</li>
     </ul>
-    <p>Nos produtos baratos, esse custo pesa muito. Num produto de R$ 30, alguns reais de custo por unidade já são mais de 10% do preço. Por isso, compare a porcentagem e o custo por unidade juntos, nunca só a porcentagem.</p>
-    <p class="note">Os valores exatos mudam com frequência e dependem do seu perfil de vendedor. Não use números de tabelas antigas: consulte o valor atual (veja a seção 4).</p>
+    <h3>Produtos até R$ 78,99</h3>
+    <table class="frete">
+      <thead><tr><th>Peso do pacote</th><th class="num">Até R$ 18,99</th><th class="num">R$ 19 a 48,99</th><th class="num">R$ 49 a 78,99</th></tr></thead>
+      <tbody>
+        <tr><td>Até 0,3 kg</td><td data-label="Até R$ 18,99" class="num">R$ 5,65</td><td data-label="R$ 19 a 48,99" class="num">R$ 6,85</td><td data-label="R$ 49 a 78,99" class="num">R$ 8,15</td></tr>
+        <tr><td>De 0,3 a 0,5 kg</td><td data-label="Até R$ 18,99" class="num">R$ 5,95</td><td data-label="R$ 19 a 48,99" class="num">R$ 6,95</td><td data-label="R$ 49 a 78,99" class="num">R$ 8,25</td></tr>
+        <tr><td>De 0,5 a 1 kg</td><td data-label="Até R$ 18,99" class="num">R$ 6,05</td><td data-label="R$ 19 a 48,99" class="num">R$ 7,15</td><td data-label="R$ 49 a 78,99" class="num">R$ 8,45</td></tr>
+        <tr><td>De 1 a 1,5 kg</td><td data-label="Até R$ 18,99" class="num">R$ 6,15</td><td data-label="R$ 19 a 48,99" class="num">R$ 7,35</td><td data-label="R$ 49 a 78,99" class="num">R$ 8,65</td></tr>
+        <tr><td>De 1,5 a 2 kg</td><td data-label="Até R$ 18,99" class="num">R$ 6,25</td><td data-label="R$ 19 a 48,99" class="num">R$ 7,45</td><td data-label="R$ 49 a 78,99" class="num">R$ 8,75</td></tr>
+        <tr><td>De 2 a 3 kg</td><td data-label="Até R$ 18,99" class="num">R$ 6,35</td><td data-label="R$ 19 a 48,99" class="num">R$ 8,65</td><td data-label="R$ 49 a 78,99" class="num">R$ 9,15</td></tr>
+        <tr><td>De 3 a 4 kg</td><td data-label="Até R$ 18,99" class="num">R$ 6,45</td><td data-label="R$ 19 a 48,99" class="num">R$ 8,75</td><td data-label="R$ 49 a 78,99" class="num">R$ 9,75</td></tr>
+        <tr><td>De 4 a 5 kg</td><td data-label="Até R$ 18,99" class="num">R$ 6,55</td><td data-label="R$ 19 a 48,99" class="num">R$ 8,85</td><td data-label="R$ 49 a 78,99" class="num">R$ 10,25</td></tr>
+      </tbody>
+    </table>
+    <h3>Produtos a partir de R$ 79</h3>
+    <table class="frete">
+      <thead><tr><th>Peso do pacote</th><th class="num">R$ 79 a 99,99</th><th class="num">R$ 100 a 119,99</th><th class="num">R$ 120 a 149,99</th><th class="num">R$ 150 a 199,99</th><th class="num">R$ 200 ou mais</th></tr></thead>
+      <tbody>
+        <tr><td>Até 0,3 kg</td><td data-label="R$ 79 a 99,99" class="num">R$ 12,95</td><td data-label="R$ 100 a 119,99" class="num">R$ 14,95</td><td data-label="R$ 120 a 149,99" class="num">R$ 16,95</td><td data-label="R$ 150 a 199,99" class="num">R$ 19,05</td><td data-label="R$ 200 ou mais" class="num">R$ 21,65</td></tr>
+        <tr><td>De 0,3 a 0,5 kg</td><td data-label="R$ 79 a 99,99" class="num">R$ 13,85</td><td data-label="R$ 100 a 119,99" class="num">R$ 16,15</td><td data-label="R$ 120 a 149,99" class="num">R$ 18,15</td><td data-label="R$ 150 a 199,99" class="num">R$ 20,45</td><td data-label="R$ 200 ou mais" class="num">R$ 23,25</td></tr>
+        <tr><td>De 0,5 a 1 kg</td><td data-label="R$ 79 a 99,99" class="num">R$ 14,45</td><td data-label="R$ 100 a 119,99" class="num">R$ 16,85</td><td data-label="R$ 120 a 149,99" class="num">R$ 19,05</td><td data-label="R$ 150 a 199,99" class="num">R$ 21,35</td><td data-label="R$ 200 ou mais" class="num">R$ 24,45</td></tr>
+        <tr><td>De 1 a 1,5 kg</td><td data-label="R$ 79 a 99,99" class="num">R$ 14,75</td><td data-label="R$ 100 a 119,99" class="num">R$ 17,15</td><td data-label="R$ 120 a 149,99" class="num">R$ 19,45</td><td data-label="R$ 150 a 199,99" class="num">R$ 21,75</td><td data-label="R$ 200 ou mais" class="num">R$ 25,45</td></tr>
+        <tr><td>De 1,5 a 2 kg</td><td data-label="R$ 79 a 99,99" class="num">R$ 15,05</td><td data-label="R$ 100 a 119,99" class="num">R$ 17,65</td><td data-label="R$ 120 a 149,99" class="num">R$ 19,85</td><td data-label="R$ 150 a 199,99" class="num">R$ 22,25</td><td data-label="R$ 200 ou mais" class="num">R$ 25,55</td></tr>
+        <tr><td>De 2 a 3 kg</td><td data-label="R$ 79 a 99,99" class="num">R$ 16,45</td><td data-label="R$ 100 a 119,99" class="num">R$ 19,15</td><td data-label="R$ 120 a 149,99" class="num">R$ 21,65</td><td data-label="R$ 150 a 199,99" class="num">R$ 24,35</td><td data-label="R$ 200 ou mais" class="num">R$ 27,05</td></tr>
+        <tr><td>De 3 a 4 kg</td><td data-label="R$ 79 a 99,99" class="num">R$ 17,85</td><td data-label="R$ 100 a 119,99" class="num">R$ 20,75</td><td data-label="R$ 120 a 149,99" class="num">R$ 23,35</td><td data-label="R$ 150 a 199,99" class="num">R$ 26,35</td><td data-label="R$ 200 ou mais" class="num">R$ 29,25</td></tr>
+        <tr><td>De 4 a 5 kg</td><td data-label="R$ 79 a 99,99" class="num">R$ 19,75</td><td data-label="R$ 100 a 119,99" class="num">R$ 22,85</td><td data-label="R$ 120 a 149,99" class="num">R$ 26,05</td><td data-label="R$ 150 a 199,99" class="num">R$ 29,25</td><td data-label="R$ 200 ou mais" class="num">R$ 32,45</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Valores da página de ajuda do Mercado Livre, consultada em 27/12/2026, para produtos novos e vendedores MercadoLíder, com reputação verde ou sem reputação. Eles já incluem o desconto de até 50% por reputação verde; sem esse desconto, o custo é maior. A tabela oficial vai até mais de 150 kg. Livros, supermercado, Full Super, alimentos para animais, categorias especiais e produtos usados têm tabelas próprias. Os valores mudam: confira sempre o seu caso (veja a seção 5).</p>
 
-    <h2 id="exemplo">3. Exemplo: Clássico ou Premium?</h2>
-    <p>Imagine um produto de R$ 150 numa categoria com tarifa de 13% no Clássico e 18% no Premium (números de exemplo):</p>
+    <h2 id="degrau">3. O degrau dos R$ 79: quando subir o preço faz perder dinheiro</h2>
+    <p>Como o custo de envio muda de faixa em R$ 79, subir o preço poucos centavos pode reduzir o que você recebe. Exemplo com um pacote de até 0,3 kg e tarifa de 12% no Clássico:</p>
+    <table>
+      <thead><tr><th></th><th class="num">R$ 78,90</th><th class="num">R$ 79,00</th></tr></thead>
+      <tbody>
+        <tr><td>Tarifa de venda (12%)</td><td data-label="R$ 78,90" class="num">− R$ 9,47</td><td data-label="R$ 79,00" class="num">− R$ 9,48</td></tr>
+        <tr><td>Custo de envio</td><td data-label="R$ 78,90" class="num">− R$ 8,15</td><td data-label="R$ 79,00" class="num">− R$ 12,95</td></tr>
+        <tr class="total"><td>Você recebe</td><td data-label="R$ 78,90" class="num">R$ 61,28</td><td data-label="R$ 79,00" class="num">R$ 56,57</td></tr>
+      </tbody>
+    </table>
+    <p>Dez centavos a mais no preço e <strong>R$ 4,71 a menos</strong> no bolso. Nesse exemplo, só a partir de <strong>R$ 84,35</strong> você volta a receber o mesmo que a R$ 78,90. O mesmo efeito, menor, acontece nas outras viradas de faixa: R$ 100, R$ 120, R$ 150 e R$ 200.</p>
+    <p>Por isso, ao definir o preço, compare a porcentagem e o custo de envio juntos, nunca só a porcentagem.</p>
+
+    <h2 id="exemplo">4. Exemplo: Clássico ou Premium?</h2>
+    <p>Imagine um produto de R$ 150, com pacote de 0,5 a 1 kg, numa categoria com tarifa de 13% no Clássico e 18% no Premium (porcentagens de exemplo):</p>
     <table>
       <thead><tr><th></th><th class="num">Clássico</th><th class="num">Premium</th></tr></thead>
       <tbody>
-        <tr><td>Preço de venda</td><td class="num">R$ 150,00</td><td class="num">R$ 150,00</td></tr>
-        <tr><td>Tarifa de venda</td><td class="num">R$ 19,50 (13%)</td><td class="num">R$ 27,00 (18%)</td></tr>
-        <tr class="total"><td>Diferença por venda</td><td class="num">—</td><td class="num">R$ 7,50 a mais</td></tr>
+        <tr><td>Preço de venda</td><td data-label="Clássico" class="num">R$ 150,00</td><td data-label="Premium" class="num">R$ 150,00</td></tr>
+        <tr><td>Tarifa de venda</td><td data-label="Clássico" class="num">R$ 19,50 (13%)</td><td data-label="Premium" class="num">R$ 27,00 (18%)</td></tr>
+        <tr><td>Custo de envio</td><td data-label="Clássico" class="num">R$ 21,35</td><td data-label="Premium" class="num">R$ 21,35</td></tr>
+        <tr class="total"><td>Total pago ao Mercado Livre</td><td data-label="Clássico" class="num">R$ 40,85 (27,2%)</td><td data-label="Premium" class="num">R$ 48,35 (32,2%)</td></tr>
       </tbody>
     </table>
-    <p>O Premium só compensa se o parcelamento sem juros trouxer vendas suficientes para cobrir os R$ 7,50 a mais em cada uma. Uma saída comum é ter os dois anúncios do mesmo produto e comparar as vendas de cada um.</p>
+    <p>Somando o frete, mais de um quarto do preço fica com o Mercado Livre, antes do custo do produto e do imposto. O Premium só compensa se o parcelamento sem juros trouxer vendas suficientes para cobrir os R$ 7,50 a mais em cada uma. Uma saída comum é ter os dois anúncios do mesmo produto e comparar as vendas de cada um.</p>
 
-    <h2 id="conferir">4. Como conferir a tarifa exata</h2>
+    <h2 id="conferir">5. Como conferir a tarifa exata</h2>
     <ul>
       <li><strong>No Mercado Livre:</strong> a página de ajuda “Quanto custa vender um produto?” tem a busca por categoria. O “Simulador de custos e ganhos” mostra quanto você recebe por venda, e os detalhes de cada anúncio também.</li>
       <li><strong>Na calculadora Meu Cálculo Lucro:</strong> ela consulta a tarifa oficial do Mercado Livre para a categoria, o preço, o tipo de anúncio e a forma de envio que você escolher. Depois mostra o lucro, a margem e o preço mínimo.</li>
@@ -182,16 +237,19 @@
     </div>
 
     <h2 id="perguntas">Perguntas frequentes</h2>
-    <details><summary>Quanto o Mercado Livre cobra por venda?</summary><p>Pela página de ajuda do Mercado Livre, a tarifa de venda vai de 10% a 14% do preço no anúncio Clássico e de 15% a 19% no Premium, conforme a categoria. Também há custos de envio, que dependem do preço, do peso e da forma de envio.</p></details>
+    <details><summary>Quanto o Mercado Livre cobra por venda?</summary><p>Pela página de ajuda do Mercado Livre, a tarifa de venda vai de 10% a 14% do preço no anúncio Clássico e de 15% a 19% no Premium, conforme a categoria. O vendedor também paga um custo de envio em toda venda: de R$ 5,65 a R$ 14,45 nos produtos abaixo de R$ 79 e a partir de R$ 12,95 acima disso, conforme o preço e o peso (valores para reputação verde ou sem reputação).</p></details>
     <details><summary>Qual a diferença entre Clássico e Premium?</summary><p>O Premium cobra uma porcentagem maior e oferece ao comprador parcelamento sem juros. O Clássico cobra menos e não tem parcelamento.</p></details>
-    <details><summary>Existe tarifa fixa abaixo de R$ 79?</summary><p>Há um custo por unidade vendida nos produtos abaixo de R$ 79. Em março de 2026, o Mercado Livre mudou essa regra, e em algumas formas de envio ela passou a depender do peso. Consulte o valor atual da sua forma de envio antes de definir o preço.</p></details>
-    <details><summary>Anunciar no Mercado Livre é grátis?</summary><p>Sim, criar o anúncio é grátis. A tarifa é cobrada quando você vende. Há também uma opção de anúncio grátis, com pouca exposição e limite de vendas.</p></details>
+    <details><summary>Existe tarifa fixa abaixo de R$ 79?</summary><p>Pela página de ajuda atual, abaixo de R$ 79 o vendedor paga um custo de envio por venda, conforme o preço e o peso: de R$ 5,65 a R$ 8,75 nos produtos abaixo de R$ 19 (no máximo metade do preço) e de R$ 6,85 a R$ 14,45 entre R$ 19 e R$ 78,99. Ele é cobrado mesmo quando o comprador paga o frete. Valores para reputação verde ou sem reputação.</p></details>
+    <details><summary>Quem paga o frete grátis no Mercado Livre?</summary><p>A partir de R$ 79, o vendedor oferece frete grátis rápido e paga o custo de envio, que começa em R$ 12,95 (pacote de até 0,3 kg, de R$ 79 a R$ 99,99) e sobe com o preço e o peso. De R$ 19 a R$ 78,99, o Mercado Livre oferece frete grátis padrão, e o vendedor paga um custo menor.</p></details>
+    <details><summary>Anunciar no Mercado Livre é grátis?</summary><p>Sim, criar o anúncio é grátis. A tarifa é cobrada quando você vende. Há também o anúncio grátis: dura 60 dias, tem pouca exposição, não oferece parcelamento e permite até 5 vendas por ano para produtos novos (20 para usados).</p></details>
 
     <h2>Leia também</h2>
     <ul>
       <li><a href="como-calcular-lucro-mercado-livre.html">Como calcular o lucro no Mercado Livre (passo a passo)</a></li>
       <li><a href="preco-de-venda-mercado-livre.html">Como calcular o preço de venda no Mercado Livre</a></li>
       <li><a href="simples-nacional-mercado-livre.html">Simples Nacional para vendedor do Mercado Livre: alíquota efetiva</a></li>
+      <li><a href="markup-margem-mercado-livre.html">Markup ou margem: qual a diferença no Mercado Livre</a></li>
+      <li><a href="promocao-desconto-mercado-livre.html">Promoção no Mercado Livre: até quanto de desconto sem prejuízo</a></li>
     </ul>
   </main>
   <footer>
